@@ -73,6 +73,16 @@ We officially support Unity 2022 onwards, we test on Unity 2022.3.62 and Unity 6
 
 We plan to support all Unity platforms with this SDK. WebGL is currently supported with [client-sdk-unity-web](https://github.com/livekit/client-sdk-unity-web).
 
+### WebGL
+
+For WebGL, use [client-sdk-unity-web](https://github.com/livekit/client-sdk-unity-web) and turn this SDK off for the WebGL platform:
+
+1. Navigate to Project Settings → Player.
+2. Select the WebGL tab.
+3. Under Other Settings → Scripting Define Symbols, add `LIVEKIT_DISABLE_SDK`.
+
+The assemblies of this package are then not compiled for WebGL, including in the Editor while WebGL is the active build target. Exclude your own code that uses this SDK the same way: put it in an assembly definition with the define constraint `!LIVEKIT_DISABLE_SDK`, or wrap it in `#if !LIVEKIT_DISABLE_SDK`.
+
 ## Installation
 
 ### Using Git
