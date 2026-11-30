@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # LiveKit actions, the verwalter action among them: other actions stay as they are.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    allow:
+      - dependency-name: "livekit/*"
+    groups:
+      livekit:
+        patterns: ["*"]
