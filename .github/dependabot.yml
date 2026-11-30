@@ -7,6 +7,9 @@ updates:
       interval: "weekly"
     allow:
       - dependency-name: "livekit/*"
+    # `internal`: workflow bumps need no changeset. Setting labels replaces
+    # Dependabot's defaults, so those are listed too.
+    labels: ["internal", "dependencies", "github_actions"]
     groups:
       livekit:
         patterns: ["*"]
