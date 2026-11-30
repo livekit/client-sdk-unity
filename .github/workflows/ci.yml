@@ -9,6 +9,16 @@ on:
   push:
     branches: [main]
   pull_request:
+    # Skip the Unity jobs on PRs that only touch docs, changesets or other
+    # repo config. Later patterns override earlier ones.
+    paths:
+      - "**"
+      - "!**.md"
+      - "!**.md.meta"
+      - "!.changeset/**"
+      - "!Documentation~/**"
+      - "!.github/**"
+      - ".github/workflows/ci.yml"
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
