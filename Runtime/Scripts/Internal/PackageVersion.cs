@@ -4,10 +4,43 @@ namespace LiveKit.Internal
 {
 public static class PackageVersion
 {
+    static bool _warned;
+
+    /// <summary>
+    /// The SDK version reported to the server during the join handshake.
+    ///
+    /// The value is embedded at edit time by PackageVersionEmbedder. "unknown" means
+    /// that did not run, and the install cannot be told apart from any other in
+    /// per-release telemetry.
+    /// </summary>
     public static string Get()
     {
         var asset = Resources.Load<TextAsset>("LiveKitSdkVersionInfo");
-        return asset != null ? asset.text.Trim() : "unknown";
+        var version = asset != null ? asset.text.Trim() : null;
+        if (!string.IsNullOrEmpty(version))
+        {
+            return version;
+        }
+
+        // Covers both a missing asset and one that was written empty; each reaches
+        // the server as an unidentifiable version.
+        WarnOnce();
+        return "unknown";
+    }
+
+    static void WarnOnce()
+    {
+        if (_warned)
+        {
+            return;
+        }
+        _warned = true;
+
+        Debug.LogWarning(
+            "LiveKit: SDK version resource is missing or empty, so sessions will report " +
+            "their version as \"unknown\". This is embedded at edit time by " +
+            "PackageVersionEmbedder; check the Editor log for the warning it emits when " +
+            "it cannot resolve the package.");
     }
 }
 }
