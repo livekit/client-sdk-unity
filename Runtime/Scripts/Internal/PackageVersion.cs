@@ -17,6 +17,16 @@ public static class PackageVersion
     {
         var asset = Resources.Load<TextAsset>("LiveKitSdkVersionInfo");
         var version = asset != null ? asset.text.Trim() : null;
+#if UNITY_EDITOR
+        // PackageVersionEmbedder writes the file during the same domain reload that
+        // initializes FFI, but its import is deferred until the reload ends, so
+        // Resources.Load cannot see it yet. The file itself is already on disk.
+        const string editorPath = "Assets/Resources/LiveKitSdkVersionInfo.txt";
+        if (string.IsNullOrEmpty(version) && System.IO.File.Exists(editorPath))
+        {
+            version = System.IO.File.ReadAllText(editorPath).Trim();
+        }
+#endif
         if (!string.IsNullOrEmpty(version))
         {
             return version;
