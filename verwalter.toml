@@ -5,4 +5,5 @@ path = "."
 versioning.files = [
   "package.json",
   { path = "README.md", regex = '`#v(?<version>\d[^`]*)`' },
+  { path = "Runtime/Scripts/Internal/PackageVersion.cs", regex = 'const string Version = "(?<version>[^"]+)"' },
 ]
