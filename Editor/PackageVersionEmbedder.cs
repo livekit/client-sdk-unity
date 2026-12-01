@@ -56,9 +56,8 @@ public static class PackageVersionEmbedder
     /// </summary>
     static string ResolveVersion()
     {
-        // Resolving from this assembly rather than a literal "Packages/<name>" path
-        // is what makes git-URL and local-path installs work: those resolve to a
-        // hashed or absolute directory, so the old lookup always returned null.
+        // Covers every Package Manager source (registry, git URL, local path, embedded).
+        // Returns null only when the source sits under Assets/.
         var info = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(PackageVersionEmbedder).Assembly);
         if (info != null && !string.IsNullOrEmpty(info.version))
         {
