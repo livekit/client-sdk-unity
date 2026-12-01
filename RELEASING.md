@@ -14,8 +14,11 @@ This file holds what is specific to this repository.
 Users install the package from its git URL and tag. The tag is the whole
 release: there is no build job and no registry.
 
-The version is in `package.json` and in the install instructions of
-`README.md`. The release PR moves both. Never edit the version by hand.
+The version is in `package.json`, in the install instructions of
+`README.md`, and in `PackageVersion.Version`
+(`Runtime/Scripts/Internal/PackageVersion.cs`), which is reported to the
+server when a session connects. The release PR moves all three. Never edit
+the version by hand.
 
 ## Workflows
 
