@@ -82,6 +82,7 @@ Key internal files:
 
 ### Releases
 [verwalter](https://github.com/livekit/verwalter) releases the package. Every PR that changes the package adds a changeset file in `.changeset/` (`verwalter changeset --level patch|minor|major`), or carries the `internal` label. Each push to `main` updates one release PR. Merging it bumps `package.json`, writes `CHANGELOG.md`, tags `vX.Y.Z` and creates the GitHub release. Never edit the version by hand.
+The release steps, the FFI update before a release and the recovery commands are in [`RELEASING.md`](RELEASING.md).
 
 ### Rust Submodule
 `client-sdk-rust~/` is a git submodule pointing to the shared Rust SDK. The `~` suffix tells Unity to ignore the directory.
