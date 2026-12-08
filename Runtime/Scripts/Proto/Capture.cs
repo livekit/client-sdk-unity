@@ -60,24 +60,26 @@ namespace LiveKit.Proto {
             "ChNTdGFydENhcHR1cmVSZXF1ZXN0EhYKDmNhcHR1cmVfaGFuZGxlGAEgAigE",
             "IiUKFFN0YXJ0Q2FwdHVyZVJlc3BvbnNlEg0KBWVycm9yGAEgASgJIiwKElN0",
             "b3BDYXB0dXJlUmVxdWVzdBIWCg5jYXB0dXJlX2hhbmRsZRgBIAIoBCIkChNT",
-            "dG9wQ2FwdHVyZVJlc3BvbnNlEg0KBWVycm9yGAEgASgJIlQKD0NhcHR1cmVG",
-            "aW5pc2hlZBIXCg9mcmFtZXNfY2FwdHVyZWQYASACKAQSKAoEZXhpdBgCIAIo",
-            "DjIaLmxpdmVraXQucHJvdG8uQ2FwdHVyZUV4aXQiTAoMQ2FwdHVyZUVycm9y",
-            "Eg0KBWVycm9yGAEgAigJEi0KBGtpbmQYAiACKA4yHy5saXZla2l0LnByb3Rv",
-            "LkNhcHR1cmVFcnJvcktpbmQimQEKEkNhcHR1cmVTb3VyY2VFdmVudBIWCg5j",
-            "YXB0dXJlX2hhbmRsZRgBIAIoBBIyCghmaW5pc2hlZBgCIAEoCzIeLmxpdmVr",
-            "aXQucHJvdG8uQ2FwdHVyZUZpbmlzaGVkSAASLAoFZXJyb3IYAyABKAsyGy5s",
-            "aXZla2l0LnByb3RvLkNhcHR1cmVFcnJvckgAQgkKB21lc3NhZ2UqVwoUR3N0",
-            "cmVhbWVyQml0cmF0ZVVuaXQSHgoaR1NUUkVBTUVSX0JJVFJBVEVfVU5JVF9C",
-            "UFMQABIfChtHU1RSRUFNRVJfQklUUkFURV9VTklUX0tCUFMQASoxCgdQYXR0",
-            "ZXJuEhQKEFBBVFRFUk5fR1JBRElFTlQQABIQCgxQQVRURVJOX0xPR08QASpJ",
-            "ChFDYXB0dXJlU291cmNlS2luZBIYChRDQVBUVVJFX1NPVVJDRV9QSVhFTBAA",
-            "EhoKFkNBUFRVUkVfU09VUkNFX0VOQ09ERUQQASpHCgtDYXB0dXJlRXhpdBIY",
-            "ChRDQVBUVVJFX0VYSVRfU1RPUFBFRBAAEh4KGkNBUFRVUkVfRVhJVF9FTkRf",
-            "T0ZfU1RSRUFNEAEqbgoQQ2FwdHVyZUVycm9yS2luZBIdChlDQVBUVVJFX0VS",
-            "Uk9SX0tJTkRfU09VUkNFEAASGgoWQ0FQVFVSRV9FUlJPUl9LSU5EX1JUQxAB",
-            "Eh8KG0NBUFRVUkVfRVJST1JfS0lORF9QQU5JQ0tFRBACQhCqAg1MaXZlS2l0",
-            "LlByb3Rv"));
+            "dG9wQ2FwdHVyZVJlc3BvbnNlEg0KBWVycm9yGAEgASgJIkYKEkpvaW5DYXB0",
+            "dXJlUmVxdWVzdBIWCg5jYXB0dXJlX2hhbmRsZRgBIAIoBBIYChByZXF1ZXN0",
+            "X2FzeW5jX2lkGAIgASgEIicKE0pvaW5DYXB0dXJlUmVzcG9uc2USEAoIYXN5",
+            "bmNfaWQYASACKAQiVAoPQ2FwdHVyZUZpbmlzaGVkEhcKD2ZyYW1lc19jYXB0",
+            "dXJlZBgBIAIoBBIoCgRleGl0GAIgAigOMhoubGl2ZWtpdC5wcm90by5DYXB0",
+            "dXJlRXhpdCJMCgxDYXB0dXJlRXJyb3ISDQoFZXJyb3IYASACKAkSLQoEa2lu",
+            "ZBgCIAIoDjIfLmxpdmVraXQucHJvdG8uQ2FwdHVyZUVycm9yS2luZCKUAQoT",
+            "Sm9pbkNhcHR1cmVDYWxsYmFjaxIQCghhc3luY19pZBgBIAIoBBIyCghmaW5p",
+            "c2hlZBgCIAEoCzIeLmxpdmVraXQucHJvdG8uQ2FwdHVyZUZpbmlzaGVkSAAS",
+            "LAoFZXJyb3IYAyABKAsyGy5saXZla2l0LnByb3RvLkNhcHR1cmVFcnJvckgA",
+            "QgkKB21lc3NhZ2UqVwoUR3N0cmVhbWVyQml0cmF0ZVVuaXQSHgoaR1NUUkVB",
+            "TUVSX0JJVFJBVEVfVU5JVF9CUFMQABIfChtHU1RSRUFNRVJfQklUUkFURV9V",
+            "TklUX0tCUFMQASoxCgdQYXR0ZXJuEhQKEFBBVFRFUk5fR1JBRElFTlQQABIQ",
+            "CgxQQVRURVJOX0xPR08QASpJChFDYXB0dXJlU291cmNlS2luZBIYChRDQVBU",
+            "VVJFX1NPVVJDRV9QSVhFTBAAEhoKFkNBUFRVUkVfU09VUkNFX0VOQ09ERUQQ",
+            "ASpHCgtDYXB0dXJlRXhpdBIYChRDQVBUVVJFX0VYSVRfU1RPUFBFRBAAEh4K",
+            "GkNBUFRVUkVfRVhJVF9FTkRfT0ZfU1RSRUFNEAEqbgoQQ2FwdHVyZUVycm9y",
+            "S2luZBIdChlDQVBUVVJFX0VSUk9SX0tJTkRfU09VUkNFEAASGgoWQ0FQVFVS",
+            "RV9FUlJPUl9LSU5EX1JUQxABEh8KG0NBUFRVUkVfRVJST1JfS0lORF9QQU5J",
+            "Q0tFRBACQhCqAg1MaXZlS2l0LlByb3Rv"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::LiveKit.Proto.HandleReflection.Descriptor, global::LiveKit.Proto.RoomReflection.Descriptor, global::LiveKit.Proto.VideoFrameReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::LiveKit.Proto.GstreamerBitrateUnit), typeof(global::LiveKit.Proto.Pattern), typeof(global::LiveKit.Proto.CaptureSourceKind), typeof(global::LiveKit.Proto.CaptureExit), typeof(global::LiveKit.Proto.CaptureErrorKind), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -94,9 +96,11 @@ namespace LiveKit.Proto {
             new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.StartCaptureResponse), global::LiveKit.Proto.StartCaptureResponse.Parser, new[]{ "Error" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.StopCaptureRequest), global::LiveKit.Proto.StopCaptureRequest.Parser, new[]{ "CaptureHandle" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.StopCaptureResponse), global::LiveKit.Proto.StopCaptureResponse.Parser, new[]{ "Error" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.JoinCaptureRequest), global::LiveKit.Proto.JoinCaptureRequest.Parser, new[]{ "CaptureHandle", "RequestAsyncId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.JoinCaptureResponse), global::LiveKit.Proto.JoinCaptureResponse.Parser, new[]{ "AsyncId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.CaptureFinished), global::LiveKit.Proto.CaptureFinished.Parser, new[]{ "FramesCaptured", "Exit" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.CaptureError), global::LiveKit.Proto.CaptureError.Parser, new[]{ "Error", "Kind" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.CaptureSourceEvent), global::LiveKit.Proto.CaptureSourceEvent.Parser, new[]{ "CaptureHandle", "Finished", "Error" }, new[]{ "Message" }, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::LiveKit.Proto.JoinCaptureCallback), global::LiveKit.Proto.JoinCaptureCallback.Parser, new[]{ "AsyncId", "Finished", "Error" }, new[]{ "Message" }, null, null, null)
           }));
     }
     #endregion
@@ -3555,9 +3559,8 @@ namespace LiveKit.Proto {
   }
 
   /// <summary>
-  /// Signal a running capture to stop after the frame in flight. The terminal
-  /// CaptureSourceEvent follows shortly. Stopping an already-finished capture
-  /// is a no-op.
+  /// Signal a running capture to stop after the frame in flight without waiting
+  /// for its thread to exit. Stopping an already-finished capture is a no-op.
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class StopCaptureRequest : pb::IMessage<StopCaptureRequest>
@@ -3986,6 +3989,492 @@ namespace LiveKit.Proto {
 
   }
 
+  /// <summary>
+  /// Consume a running capture and wait asynchronously for its pump thread to
+  /// exit. This does not signal the capture to stop.
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class JoinCaptureRequest : pb::IMessage<JoinCaptureRequest>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<JoinCaptureRequest> _parser = new pb::MessageParser<JoinCaptureRequest>(() => new JoinCaptureRequest());
+    private pb::UnknownFieldSet _unknownFields;
+    private int _hasBits0;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<JoinCaptureRequest> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::LiveKit.Proto.CaptureReflection.Descriptor.MessageTypes[13]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public JoinCaptureRequest() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public JoinCaptureRequest(JoinCaptureRequest other) : this() {
+      _hasBits0 = other._hasBits0;
+      captureHandle_ = other.captureHandle_;
+      requestAsyncId_ = other.requestAsyncId_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public JoinCaptureRequest Clone() {
+      return new JoinCaptureRequest(this);
+    }
+
+    /// <summary>Field number for the "capture_handle" field.</summary>
+    public const int CaptureHandleFieldNumber = 1;
+    private readonly static ulong CaptureHandleDefaultValue = 0UL;
+
+    private ulong captureHandle_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong CaptureHandle {
+      get { if ((_hasBits0 & 1) != 0) { return captureHandle_; } else { return CaptureHandleDefaultValue; } }
+      set {
+        _hasBits0 |= 1;
+        captureHandle_ = value;
+      }
+    }
+    /// <summary>Gets whether the "capture_handle" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasCaptureHandle {
+      get { return (_hasBits0 & 1) != 0; }
+    }
+    /// <summary>Clears the value of the "capture_handle" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearCaptureHandle() {
+      _hasBits0 &= ~1;
+    }
+
+    /// <summary>Field number for the "request_async_id" field.</summary>
+    public const int RequestAsyncIdFieldNumber = 2;
+    private readonly static ulong RequestAsyncIdDefaultValue = 0UL;
+
+    private ulong requestAsyncId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong RequestAsyncId {
+      get { if ((_hasBits0 & 2) != 0) { return requestAsyncId_; } else { return RequestAsyncIdDefaultValue; } }
+      set {
+        _hasBits0 |= 2;
+        requestAsyncId_ = value;
+      }
+    }
+    /// <summary>Gets whether the "request_async_id" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasRequestAsyncId {
+      get { return (_hasBits0 & 2) != 0; }
+    }
+    /// <summary>Clears the value of the "request_async_id" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearRequestAsyncId() {
+      _hasBits0 &= ~2;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as JoinCaptureRequest);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(JoinCaptureRequest other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (CaptureHandle != other.CaptureHandle) return false;
+      if (RequestAsyncId != other.RequestAsyncId) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (HasCaptureHandle) hash ^= CaptureHandle.GetHashCode();
+      if (HasRequestAsyncId) hash ^= RequestAsyncId.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (HasCaptureHandle) {
+        output.WriteRawTag(8);
+        output.WriteUInt64(CaptureHandle);
+      }
+      if (HasRequestAsyncId) {
+        output.WriteRawTag(16);
+        output.WriteUInt64(RequestAsyncId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (HasCaptureHandle) {
+        output.WriteRawTag(8);
+        output.WriteUInt64(CaptureHandle);
+      }
+      if (HasRequestAsyncId) {
+        output.WriteRawTag(16);
+        output.WriteUInt64(RequestAsyncId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (HasCaptureHandle) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(CaptureHandle);
+      }
+      if (HasRequestAsyncId) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(RequestAsyncId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(JoinCaptureRequest other) {
+      if (other == null) {
+        return;
+      }
+      if (other.HasCaptureHandle) {
+        CaptureHandle = other.CaptureHandle;
+      }
+      if (other.HasRequestAsyncId) {
+        RequestAsyncId = other.RequestAsyncId;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            CaptureHandle = input.ReadUInt64();
+            break;
+          }
+          case 16: {
+            RequestAsyncId = input.ReadUInt64();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            CaptureHandle = input.ReadUInt64();
+            break;
+          }
+          case 16: {
+            RequestAsyncId = input.ReadUInt64();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class JoinCaptureResponse : pb::IMessage<JoinCaptureResponse>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<JoinCaptureResponse> _parser = new pb::MessageParser<JoinCaptureResponse>(() => new JoinCaptureResponse());
+    private pb::UnknownFieldSet _unknownFields;
+    private int _hasBits0;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<JoinCaptureResponse> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::LiveKit.Proto.CaptureReflection.Descriptor.MessageTypes[14]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public JoinCaptureResponse() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public JoinCaptureResponse(JoinCaptureResponse other) : this() {
+      _hasBits0 = other._hasBits0;
+      asyncId_ = other.asyncId_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public JoinCaptureResponse Clone() {
+      return new JoinCaptureResponse(this);
+    }
+
+    /// <summary>Field number for the "async_id" field.</summary>
+    public const int AsyncIdFieldNumber = 1;
+    private readonly static ulong AsyncIdDefaultValue = 0UL;
+
+    private ulong asyncId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong AsyncId {
+      get { if ((_hasBits0 & 1) != 0) { return asyncId_; } else { return AsyncIdDefaultValue; } }
+      set {
+        _hasBits0 |= 1;
+        asyncId_ = value;
+      }
+    }
+    /// <summary>Gets whether the "async_id" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasAsyncId {
+      get { return (_hasBits0 & 1) != 0; }
+    }
+    /// <summary>Clears the value of the "async_id" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearAsyncId() {
+      _hasBits0 &= ~1;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as JoinCaptureResponse);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(JoinCaptureResponse other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (AsyncId != other.AsyncId) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (HasAsyncId) hash ^= AsyncId.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (HasAsyncId) {
+        output.WriteRawTag(8);
+        output.WriteUInt64(AsyncId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (HasAsyncId) {
+        output.WriteRawTag(8);
+        output.WriteUInt64(AsyncId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (HasAsyncId) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(AsyncId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(JoinCaptureResponse other) {
+      if (other == null) {
+        return;
+      }
+      if (other.HasAsyncId) {
+        AsyncId = other.AsyncId;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            AsyncId = input.ReadUInt64();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            AsyncId = input.ReadUInt64();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class CaptureFinished : pb::IMessage<CaptureFinished>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4002,7 +4491,7 @@ namespace LiveKit.Proto {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::LiveKit.Proto.CaptureReflection.Descriptor.MessageTypes[13]; }
+      get { return global::LiveKit.Proto.CaptureReflection.Descriptor.MessageTypes[15]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4269,7 +4758,7 @@ namespace LiveKit.Proto {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::LiveKit.Proto.CaptureReflection.Descriptor.MessageTypes[14]; }
+      get { return global::LiveKit.Proto.CaptureReflection.Descriptor.MessageTypes[16]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4520,26 +5009,25 @@ namespace LiveKit.Proto {
   }
 
   /// <summary>
-  /// Delivered exactly once when a started capture ends, regardless of why
-  /// (stop request, end of stream, or failure).
+  /// Completes JoinCaptureRequest with the pump's terminal result.
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class CaptureSourceEvent : pb::IMessage<CaptureSourceEvent>
+  public sealed partial class JoinCaptureCallback : pb::IMessage<JoinCaptureCallback>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<CaptureSourceEvent> _parser = new pb::MessageParser<CaptureSourceEvent>(() => new CaptureSourceEvent());
+    private static readonly pb::MessageParser<JoinCaptureCallback> _parser = new pb::MessageParser<JoinCaptureCallback>(() => new JoinCaptureCallback());
     private pb::UnknownFieldSet _unknownFields;
     private int _hasBits0;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<CaptureSourceEvent> Parser { get { return _parser; } }
+    public static pb::MessageParser<JoinCaptureCallback> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::LiveKit.Proto.CaptureReflection.Descriptor.MessageTypes[15]; }
+      get { return global::LiveKit.Proto.CaptureReflection.Descriptor.MessageTypes[17]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4550,7 +5038,7 @@ namespace LiveKit.Proto {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CaptureSourceEvent() {
+    public JoinCaptureCallback() {
       OnConstruction();
     }
 
@@ -4558,9 +5046,9 @@ namespace LiveKit.Proto {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CaptureSourceEvent(CaptureSourceEvent other) : this() {
+    public JoinCaptureCallback(JoinCaptureCallback other) : this() {
       _hasBits0 = other._hasBits0;
-      captureHandle_ = other.captureHandle_;
+      asyncId_ = other.asyncId_;
       switch (other.MessageCase) {
         case MessageOneofCase.Finished:
           Finished = other.Finished.Clone();
@@ -4575,34 +5063,34 @@ namespace LiveKit.Proto {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public CaptureSourceEvent Clone() {
-      return new CaptureSourceEvent(this);
+    public JoinCaptureCallback Clone() {
+      return new JoinCaptureCallback(this);
     }
 
-    /// <summary>Field number for the "capture_handle" field.</summary>
-    public const int CaptureHandleFieldNumber = 1;
-    private readonly static ulong CaptureHandleDefaultValue = 0UL;
+    /// <summary>Field number for the "async_id" field.</summary>
+    public const int AsyncIdFieldNumber = 1;
+    private readonly static ulong AsyncIdDefaultValue = 0UL;
 
-    private ulong captureHandle_;
+    private ulong asyncId_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ulong CaptureHandle {
-      get { if ((_hasBits0 & 1) != 0) { return captureHandle_; } else { return CaptureHandleDefaultValue; } }
+    public ulong AsyncId {
+      get { if ((_hasBits0 & 1) != 0) { return asyncId_; } else { return AsyncIdDefaultValue; } }
       set {
         _hasBits0 |= 1;
-        captureHandle_ = value;
+        asyncId_ = value;
       }
     }
-    /// <summary>Gets whether the "capture_handle" field is set</summary>
+    /// <summary>Gets whether the "async_id" field is set</summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool HasCaptureHandle {
+    public bool HasAsyncId {
       get { return (_hasBits0 & 1) != 0; }
     }
-    /// <summary>Clears the value of the "capture_handle" field</summary>
+    /// <summary>Clears the value of the "async_id" field</summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void ClearCaptureHandle() {
+    public void ClearAsyncId() {
       _hasBits0 &= ~1;
     }
 
@@ -4654,19 +5142,19 @@ namespace LiveKit.Proto {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as CaptureSourceEvent);
+      return Equals(other as JoinCaptureCallback);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(CaptureSourceEvent other) {
+    public bool Equals(JoinCaptureCallback other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
       if (ReferenceEquals(other, this)) {
         return true;
       }
-      if (CaptureHandle != other.CaptureHandle) return false;
+      if (AsyncId != other.AsyncId) return false;
       if (!object.Equals(Finished, other.Finished)) return false;
       if (!object.Equals(Error, other.Error)) return false;
       if (MessageCase != other.MessageCase) return false;
@@ -4677,7 +5165,7 @@ namespace LiveKit.Proto {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (HasCaptureHandle) hash ^= CaptureHandle.GetHashCode();
+      if (HasAsyncId) hash ^= AsyncId.GetHashCode();
       if (messageCase_ == MessageOneofCase.Finished) hash ^= Finished.GetHashCode();
       if (messageCase_ == MessageOneofCase.Error) hash ^= Error.GetHashCode();
       hash ^= (int) messageCase_;
@@ -4699,9 +5187,9 @@ namespace LiveKit.Proto {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (HasCaptureHandle) {
+      if (HasAsyncId) {
         output.WriteRawTag(8);
-        output.WriteUInt64(CaptureHandle);
+        output.WriteUInt64(AsyncId);
       }
       if (messageCase_ == MessageOneofCase.Finished) {
         output.WriteRawTag(18);
@@ -4721,9 +5209,9 @@ namespace LiveKit.Proto {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (HasCaptureHandle) {
+      if (HasAsyncId) {
         output.WriteRawTag(8);
-        output.WriteUInt64(CaptureHandle);
+        output.WriteUInt64(AsyncId);
       }
       if (messageCase_ == MessageOneofCase.Finished) {
         output.WriteRawTag(18);
@@ -4743,8 +5231,8 @@ namespace LiveKit.Proto {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (HasCaptureHandle) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(CaptureHandle);
+      if (HasAsyncId) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(AsyncId);
       }
       if (messageCase_ == MessageOneofCase.Finished) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(Finished);
@@ -4760,12 +5248,12 @@ namespace LiveKit.Proto {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(CaptureSourceEvent other) {
+    public void MergeFrom(JoinCaptureCallback other) {
       if (other == null) {
         return;
       }
-      if (other.HasCaptureHandle) {
-        CaptureHandle = other.CaptureHandle;
+      if (other.HasAsyncId) {
+        AsyncId = other.AsyncId;
       }
       switch (other.MessageCase) {
         case MessageOneofCase.Finished:
@@ -4802,7 +5290,7 @@ namespace LiveKit.Proto {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 8: {
-            CaptureHandle = input.ReadUInt64();
+            AsyncId = input.ReadUInt64();
             break;
           }
           case 18: {
@@ -4843,7 +5331,7 @@ namespace LiveKit.Proto {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 8: {
-            CaptureHandle = input.ReadUInt64();
+            AsyncId = input.ReadUInt64();
             break;
           }
           case 18: {
