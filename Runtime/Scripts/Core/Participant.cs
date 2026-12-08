@@ -77,11 +77,6 @@ namespace LiveKit
         /// <summary>
         /// Publish a local track to the room.
         /// </summary>
-        /// <remarks>
-        /// To send FlexFEC repair packets with a video track, set <see cref="TrackPublishOptions.Fec"/>
-        /// and set <see cref="TrackPublishOptions.Simulcast"/> to false: simulcast tracks do not
-        /// negotiate FlexFEC, so the protection is ignored for them. FEC is disabled by default.
-        /// </remarks>
         public PublishTrackInstruction PublishTrack(ILocalTrack localTrack, TrackPublishOptions options)
         {
             if (!Room.TryGetTarget(out var room))
