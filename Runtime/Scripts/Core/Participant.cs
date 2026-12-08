@@ -74,6 +74,9 @@ namespace LiveKit
 
         internal LocalParticipant(OwnedParticipant participant, Room room) : base(participant, room) { }
 
+        /// <summary>
+        /// Publish a local track to the room.
+        /// </summary>
         public PublishTrackInstruction PublishTrack(ILocalTrack localTrack, TrackPublishOptions options)
         {
             if (!Room.TryGetTarget(out var room))

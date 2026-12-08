@@ -1,3 +1,4 @@
+using System;
 using LiveKit.Internal;
 using LiveKit.Internal.FFI.Requests;
 using LiveKit.Proto;
@@ -89,6 +90,44 @@ namespace LiveKit
             var setRemoteTrackPublicationQuality = request.request;
             setRemoteTrackPublicationQuality.TrackPublicationHandle = (ulong)Handle.DangerousGetHandle();
             setRemoteTrackPublicationQuality.Quality = quality;
+            using var response = request.Send();
+        }
+
+        /// <summary>
+        /// Request FlexFEC repair packets from the server for this video track.
+        ///
+        /// Use <see cref="FecProtectionMode.FecModeFixed"/> or <see cref="FecProtectionMode.FecModeMinimum"/>
+        /// with a level (<see cref="FecProtectionLevel.FecLevelLow"/>, <see cref="FecProtectionLevel.FecLevelMedium"/>
+        /// or <see cref="FecProtectionLevel.FecLevelHigh"/>, about 15/25/35% overhead),
+        /// <see cref="FecProtectionMode.FecModeAdaptive"/> to follow packet loss, or
+        /// <see cref="FecProtectionMode.FecModeDisabled"/> to stop. The setting changes without
+        /// renegotiation and is kept across resubscriptions, so it can be called before the track
+        /// is subscribed. It only takes effect when downstream FlexFEC is enabled on the server.
+        /// </summary>
+        /// <example>
+        /// <code>
+        /// publication.SetFecProtection(new FecProtection
+        /// {
+        ///     Mode = FecProtectionMode.FecModeFixed,
+        ///     Level = FecProtectionLevel.FecLevelMedium,
+        /// });
+        /// </code>
+        /// </example>
+        /// <param name="protection">The protection to request.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="protection"/> is null.</exception>
+        /// <exception cref="InvalidOperationException">The publication is not a video track.</exception>
+        public void SetFecProtection(FecProtection protection)
+        {
+            if (protection == null)
+                throw new ArgumentNullException(nameof(protection));
+            if (Kind != TrackKind.KindVideo)
+                throw new InvalidOperationException(
+                    $"SetFecProtection is only supported on video publications (sid={Sid})");
+
+            using var request = FFIBridge.Instance.NewRequest<SetRemoteTrackPublicationFecProtectionRequest>();
+            var setFecProtection = request.request;
+            setFecProtection.TrackPublicationHandle = (ulong)Handle.DangerousGetHandle();
+            setFecProtection.Protection = protection;
             using var response = request.Send();
         }
     }
