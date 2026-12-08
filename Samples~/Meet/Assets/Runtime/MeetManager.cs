@@ -515,7 +515,9 @@ public class MeetManager : MonoBehaviour
             VideoEncoding = new VideoEncoding { MaxBitrate = 512000, MaxFramerate = frameRate },
             Simulcast = false,
             Source = TrackSource.SourceCamera,
-            DegradationPreference = DegradationPreference.Balanced
+            DegradationPreference = DegradationPreference.Balanced,
+            // FlexFEC repair packets that follow packet loss. Only applies without simulcast.
+            Fec = new FecProtection { Mode = FecProtectionMode.FecModeAdaptive }
         };
 
         var publish = _room.LocalParticipant.PublishTrack(_localVideoTrack, options);
