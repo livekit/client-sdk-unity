@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Runtime.InteropServices;
+using System.Threading;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -100,6 +101,173 @@ namespace LiveKit.PlayModeTests
             source.Stop();
         }
 
+        [Test]
+        public void AudioProcessor_ResetModule_ReplacesModuleAndKeepsProcessing()
+        {
+            var rate = AudioSettings.outputSampleRate;
+            const int channels = 2;
+            if (!AudioProcessingModule.IsSupportedApiRate(rate))
+                Assert.Ignore($"output rate {rate} has no whole-sample 10 ms chunk");
+
+            var counter = new ChunkCounter(AudioProcessingModule.FrameSizeFor(rate) * channels);
+            using var processor = new AudioProcessor(AudioProcessingOptions.Default, counter.OnProcessed);
+            processor.Start();
+
+            var block = SineBlock(1024, channels);
+            for (int i = 0; i < 5; i++)
+                Assert.IsTrue(processor.TryProcessCapture(block, channels, rate), "block was not processed before the reset");
+            var chunksBefore = counter.Chunks;
+            var handleBefore = processor.ModuleHandle;
+
+            processor.ResetModule();
+
+            Assert.AreNotEqual(handleBefore, processor.ModuleHandle, "the module was not replaced");
+            for (int i = 0; i < 5; i++)
+                Assert.IsTrue(processor.TryProcessCapture(block, channels, rate), "block was not processed after the reset");
+            Assert.Greater(counter.Chunks, chunksBefore, "no chunks came out of the fresh module");
+            Assert.AreEqual(0, counter.WrongSizedChunks, "a frame was not exactly one 10 ms chunk");
+
+            processor.Stop();
+        }
+
+        /// <summary>
+        /// Resets race a capture thread. Every block must either be processed or passed through
+        /// (while a swap holds the lock), and the module must never reject a chunk, which would mean
+        /// a block reached a module that was already released.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator AudioProcessor_ResetModuleWhileCapturing_NeverUsesAReleasedModule()
+        {
+            var rate = AudioSettings.outputSampleRate;
+            const int channels = 2;
+            if (!AudioProcessingModule.IsSupportedApiRate(rate))
+                Assert.Ignore($"output rate {rate} has no whole-sample 10 ms chunk");
+
+            var rejections = 0;
+            void OnLog(string message, string stackTrace, LogType type)
+            {
+                if (message.Contains("rejected a chunk")) Interlocked.Increment(ref rejections);
+            }
+            Application.logMessageReceived += OnLog;
+
+            var counter = new ChunkCounter(AudioProcessingModule.FrameSizeFor(rate) * channels);
+            var processor = new AudioProcessor(AudioProcessingOptions.Default, counter.OnProcessed);
+            processor.Start();
+
+            var block = SineBlock(256, channels);
+            var stop = 0;
+            var processed = 0;
+            var passedThrough = 0;
+            Exception captureFailure = null;
+            var capture = new Thread(() =>
+            {
+                try
+                {
+                    while (Volatile.Read(ref stop) == 0)
+                    {
+                        if (processor.TryProcessCapture(block, channels, rate)) processed++;
+                        else passedThrough++;
+                    }
+                }
+                catch (Exception e)
+                {
+                    captureFailure = e;
+                }
+            });
+
+            try
+            {
+                capture.Start();
+                for (int i = 0; i < 20; i++)
+                {
+                    processor.ResetModule();
+                    yield return null;
+                }
+                Volatile.Write(ref stop, 1);
+                capture.Join();
+
+                // Module failure warnings are posted to the main thread.
+                yield return null;
+                yield return null;
+            }
+            finally
+            {
+                Volatile.Write(ref stop, 1);
+                capture.Join();
+                Application.logMessageReceived -= OnLog;
+                processor.Dispose();
+            }
+
+            Assert.IsNull(captureFailure, $"capture threw: {captureFailure}");
+            Assert.Greater(processed, 0, "no block was processed");
+            Assert.AreEqual(0, counter.WrongSizedChunks, "a frame was not exactly one 10 ms chunk");
+            Assert.AreEqual(0, rejections, "the module rejected a chunk");
+            Debug.Log($"{processed} blocks processed, {passedThrough} passed through during 20 resets");
+        }
+
+        [UnityTest]
+        public IEnumerator AudioProcessor_AudioConfigurationChange_ResetsModuleWhileRunning()
+        {
+            if (AudioSettings.outputSampleRate <= 0)
+                Assert.Ignore("the Unity audio system is disabled");
+
+            var processor = new AudioProcessor(
+                new AudioProcessingOptions { EchoCancellation = true },
+                (frame, channels, sampleRate) => { });
+            try
+            {
+                processor.Start();
+                var handleBefore = processor.ModuleHandle;
+
+                AudioSettings.Reset(AudioSettings.GetConfiguration());
+                yield return null;
+
+                var handleAfterChange = processor.ModuleHandle;
+                Assert.AreNotEqual(handleBefore, handleAfterChange, "a configuration change did not reset the module");
+
+                processor.Stop();
+                AudioSettings.Reset(AudioSettings.GetConfiguration());
+                yield return null;
+
+                Assert.AreEqual(handleAfterChange, processor.ModuleHandle, "a stopped processor reset its module");
+            }
+            finally
+            {
+                processor.Dispose();
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator RtcAudioSource_ResetAudioProcessing_KeepsPublishing()
+        {
+            using var source = new PushAudioSource(AudioProcessingOptions.Default);
+            Assert.IsTrue(source.AudioProcessingEnabled, "module creation failed");
+
+            var rate = (int)source._expectedSampleRate;
+            var channels = (int)source._expectedChannels;
+            if (!AudioProcessingModule.IsSupportedApiRate(rate))
+                Assert.Ignore($"output rate {rate} has no whole-sample 10 ms chunk");
+
+            source.Start();
+            var block = SineBlock(1024, channels);
+            for (int i = 0; i < 5; i++)
+                source.Push(block, channels, rate);
+
+            source.ResetAudioProcessing();
+
+            for (int i = 0; i < 5; i++)
+                source.Push(block, channels, rate);
+
+            // Let the capture callbacks return before disposing.
+            yield return new WaitForSeconds(0.2f);
+            source.Stop();
+
+            // A source without processing has nothing to reset.
+            using var unprocessed = new PushAudioSource(new AudioProcessingOptions());
+            Assert.IsFalse(unprocessed.AudioProcessingEnabled);
+            Assert.DoesNotThrow(unprocessed.ResetAudioProcessing);
+        }
+
         /// <summary>
         /// End-to-end check of the canceller without hardware: the listener hears a noise source,
         /// and a second source plays the same noise 120 ms later, probed as "microphone" and then
@@ -173,6 +341,14 @@ namespace LiveKit.PlayModeTests
             var attenuationDb = 20f * Mathf.Log10(rawRms / Mathf.Max(processedRms, 1e-6f));
             Debug.Log($"AEC3 attenuated the synthetic echo by {attenuationDb:F1} dB");
             Assert.GreaterOrEqual(attenuationDb, 6f, $"AEC3 attenuated the echo by only {attenuationDb:F1} dB");
+        }
+
+        private static float[] SineBlock(int frames, int channels)
+        {
+            var block = new float[frames * channels];
+            for (int i = 0; i < block.Length; i++)
+                block[i] = 0.1f * Mathf.Sin(i * 0.05f);
+            return block;
         }
 
         private static AudioClip NoiseClip(int sampleRate, float seconds, int seed, float amplitude)

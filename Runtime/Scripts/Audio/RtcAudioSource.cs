@@ -300,11 +300,28 @@ namespace LiveKit
         }
 
         /// <summary>
-        /// Clears the audio processing stage's buffers. Call after the capture path restarts (e.g. a
-        /// microphone resume) so stale samples do not misalign the echo canceller. No-op without
-        /// processing.
+        /// Starts the audio processing over: the echo canceller, noise suppressor and gain controller
+        /// are replaced by a fresh module, and the capture and playout audio buffered for them is
+        /// dropped.
         /// </summary>
-        protected void ResetAudioProcessing() => _processor?.RequestReset();
+        /// <remarks>
+        /// The SDK already does this after Unity changes its audio output device or configuration,
+        /// and when <see cref="MicrophoneSource"/> restarts the microphone. Call it yourself when
+        /// echo cancellation degrades and does not recover on its own.
+        ///
+        /// The echo canceller has to adapt to the room again afterwards, so some echo can get
+        /// through right after the call: call it in response to a problem, not periodically. The
+        /// audio block being captured during the switch is published unprocessed.
+        ///
+        /// Call from the main thread. No-op for a source created without
+        /// <see cref="AudioProcessingOptions"/> (see <see cref="AudioProcessingEnabled"/>) and after
+        /// the source is disposed.
+        /// </remarks>
+        public void ResetAudioProcessing()
+        {
+            if (_disposed) return;
+            _processor?.ResetModule();
+        }
 
         /// <summary>
         /// Mutes or unmutes the audio source.
