@@ -19,7 +19,8 @@
     "autoReferenced": false,
     "defineConstraints": [
         "UNITY_INCLUDE_TESTS",
-        "LIVEKIT_UNITASK"
+        "LIVEKIT_UNITASK",
+        "!LIVEKIT_DISABLE_SDK"
     ],
     "versionDefines": [
         {

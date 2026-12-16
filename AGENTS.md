@@ -92,4 +92,5 @@ The release steps, the FFI update before a release and the recovery commands are
 - Minimum Unity version: 2022.3
 - Unsafe code is enabled via `Runtime/csc.rsp` and `Tests/csc.rsp`
 - Assembly definitions: `livekit.unity.Runtime.asmdef`, `livekit.unity.Editor.asmdef`, `livekit.unity.Runtime.UniTask.asmdef`, plus test asmdefs
+- Every asmdef that references `LiveKit` has the `!LIVEKIT_DISABLE_SDK` define constraint, so a project can turn the SDK off per platform (README → Platform Support → WebGL). New asmdefs that reference `LiveKit` need it too
 - Dependencies: `Google.Protobuf.dll` and `System.Runtime.CompilerServices.Unsafe.dll` shipped as managed plugins

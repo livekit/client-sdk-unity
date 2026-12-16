@@ -12,7 +12,9 @@
         "Newtonsoft.Json.dll"
     ],
     "autoReferenced": true,
-    "defineConstraints": [],
+    "defineConstraints": [
+        "!LIVEKIT_DISABLE_SDK"
+    ],
     "versionDefines": [],
     "noEngineReferences": false
 }
