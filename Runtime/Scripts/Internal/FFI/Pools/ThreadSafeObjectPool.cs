@@ -8,7 +8,7 @@ namespace LiveKit.Internal.FFI.Pools
     {
         private readonly Func<T> create;
         private readonly Action<T>? actionOnRelease;
-        private readonly ConcurrentBag<T> bag = new();
+        private readonly ConcurrentQueue<T> queue = new();
 
         public ThreadSafeObjectPool(Func<T> create, Action<T>? actionOnRelease = null)
         {
@@ -18,7 +18,7 @@ namespace LiveKit.Internal.FFI.Pools
 
         public T Get()
         {
-            return bag.TryTake(out var result) 
+            return queue.TryDequeue(out var result) 
                 ? result!
                 : create()!;
         }
@@ -32,14 +32,14 @@ namespace LiveKit.Internal.FFI.Pools
         public void Release(T element)
         {
             actionOnRelease?.Invoke(element);
-            bag.Add(element);
+            queue.Enqueue(element);
         }
 
         public void Clear()
         {
-            bag.Clear();
+            queue.Clear();
         }
 
-        public int CountInactive => bag.Count;
+        public int CountInactive => queue.Count;
     }
 }
