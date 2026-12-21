@@ -227,6 +227,27 @@ jobs:
         unityVersion: [6000.0.49f1]
         targetPlatform: [StandaloneWindows64]
    steps:
+     # The Windows runner sometimes boots with the Docker service stopped, which
+     # unity-builder needs. Workaround from https://github.com/actions/runner-images/issues/13729
+     - name: Start Docker service
+       shell: pwsh
+       run: |
+         if ((Get-Service docker).Status -ne 'Running') { Start-Service docker }
+         docker info > $null
+     # C: has too little free space on windows-2025 for the Unity editor image,
+     # so keep Docker's images and containers on D:.
+     - name: "Move Docker storage to D:"
+       shell: pwsh
+       run: |
+         Get-PSDrive C, D | Format-Table Name, @{n='UsedGB';e={[math]::Round($_.Used/1GB,1)}}, @{n='FreeGB';e={[math]::Round($_.Free/1GB,1)}}
+         Stop-Service docker
+         $configPath = 'C:\ProgramData\docker\config\daemon.json'
+         $config = if (Test-Path $configPath) { Get-Content $configPath -Raw | ConvertFrom-Json } else { [pscustomobject]@{} }
+         $config | Add-Member -NotePropertyName 'data-root' -NotePropertyValue 'D:\docker' -Force
+         New-Item -ItemType Directory -Force (Split-Path $configPath) > $null
+         $config | ConvertTo-Json | Set-Content $configPath
+         Start-Service docker
+         docker info --format 'Docker root: {{.DockerRootDir}}'
      - name: Checkout
        uses: actions/checkout@v4
        with:
