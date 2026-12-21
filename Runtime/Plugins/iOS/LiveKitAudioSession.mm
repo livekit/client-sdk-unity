@@ -17,9 +17,6 @@
 #import <AVFoundation/AVFoundation.h>
 #import <UIKit/UIKit.h>
 
-#include <stdlib.h>
-#include <string.h>
-
 // This plugin coordinates the single shared AVAudioSession with WebRTC's iOS
 // Audio Device Module (ADM). WebRTC ships an RTCAudioSession proxy that, left in
 // its default "automatic" mode, reconfigures the category/route and *deactivates*
@@ -55,25 +52,26 @@
 //     after Unity's restart has settled, re-assert the current state's config and
 //     cycle isAudioEnabled to force a clean rebuild of the audio unit.
 //   * Route changes (headset plug/unplug, Bluetooth connect, mode switches) are
-//     observed via AVAudioSessionRouteChangeNotification and forwarded to C#
-//     through a registered callback so the SDK can raise its DevicesChanged event.
+//     logged from AVAudioSessionRouteChangeNotification for device diagnostics.
 //
 // Session state table (state is set from C# via LiveKit_SetSessionState):
 //
 //   state          category       mode                     options
 //   0 idle         PlayAndRecord  Default                  BT | A2DP | MixWithOthers
+//                                                          | DefaultToSpeaker
+//   1 playout-only PlayAndRecord  Default                  BT | A2DP | MixWithOthers
 //                                                          | DefaultToSpeaker*
-//   1 playout-only PlayAndRecord  Default                  same as idle
 //   2 recording    PlayAndRecord  VideoChat (speaker) /    BT | A2DP
 //                                 VoiceChat (earpiece)
 //
 //   *DefaultToSpeaker only while the speaker is preferred. In the recording state
-//    the speaker preference is carried by the mode alone. Idle and playout-only
-//    share a config: PlayAndRecord stays because the ADM initializes its VPIO unit
-//    with input disabled for playout-only (InitPlayOrRecord(false)) but nothing
-//    guarantees VPIO under the Playback category; mode Default + MixWithOthers is
-//    the music-friendliest config the ADM demonstrably supports. The states stay
-//    distinct so the mapping can diverge without touching the C# driver.
+//    the speaker preference is carried by the mode alone. Idle (no call) ignores
+//    the preference and always defaults to the loudspeaker, so app audio outside
+//    a call never plays from the earpiece. PlayAndRecord stays in idle and
+//    playout-only because the ADM initializes its VPIO unit with input disabled
+//    for playout-only (InitPlayOrRecord(false)) but nothing guarantees VPIO under
+//    the Playback category; mode Default + MixWithOthers is the
+//    music-friendliest config the ADM demonstrably supports.
 //
 // RTCAudioSession lives inside the statically-linked liblivekit_ffi; we reach it
 // dynamically via NSClassFromString + a protocol-typed id so this file never
@@ -109,8 +107,6 @@ enum {
     kLiveKitSessionStateRecording = 2,
 };
 
-typedef void (*LiveKitRouteChangeCallback)(void);
-
 // Tracks whether *we* currently hold the one app-owned activation, so we add and
 // release it exactly once regardless of how many times configure/restore run.
 static BOOL s_liveKitHoldsActivation = NO;
@@ -139,10 +135,6 @@ static BOOL s_recoveryPending = NO;
 // configure is already the one the C# driver expects.
 static int s_sessionState = kLiveKitSessionStatePlayoutOnly;
 static BOOL s_speakerPreferred = YES;
-
-// Invoked (on the main queue) whenever the audio route changes, so the C# side
-// can re-query the route and raise DevicesChanged.
-static LiveKitRouteChangeCallback s_routeChangeCallback = NULL;
 
 // AllowBluetooth was renamed AllowBluetoothHFP in the iOS 26 SDK; same guard the
 // WebRTC fork uses. The speaker preference never rides on these options.
@@ -181,10 +173,11 @@ static AVAudioSessionCategoryOptions LiveKit_DesiredOptions() {
     AVAudioSessionCategoryOptions options = kLiveKitBluetoothOptions;
     if (s_sessionState != kLiveKitSessionStateRecording) {
         options |= AVAudioSessionCategoryOptionMixWithOthers;
-        // Mode Default routes PlayAndRecord to the receiver; outside a call there
-        // is no mode that both prefers the speaker and leaves music processing
-        // alone, so here -- and only here -- the preference rides on an option.
-        if (s_speakerPreferred) {
+        // Mode Default routes PlayAndRecord to the receiver; without recording
+        // there is no mode that both prefers the speaker and leaves music
+        // processing alone, so here the preference rides on an option. Idle (no
+        // call) always takes the speaker.
+        if (s_sessionState == kLiveKitSessionStateIdle || s_speakerPreferred) {
             options |= AVAudioSessionCategoryOptionDefaultToSpeaker;
         }
     }
@@ -321,8 +314,8 @@ static void LiveKit_ScheduleSessionRecovery() {
 }
 
 /// Registers app-lifetime observers for foreground/interruption recovery and for
-/// route-change forwarding. Registered once on first configure; the handlers
-/// no-op while LiveKit is not configured.
+/// route-change logging. Registered once on first configure; the handlers no-op
+/// while LiveKit is not configured.
 static void LiveKit_RegisterLifecycleObserversIfNeeded() {
     static BOOL s_observersRegistered = NO;
     if (s_observersRegistered) {
@@ -362,10 +355,6 @@ static void LiveKit_RegisterLifecycleObserversIfNeeded() {
         NSLog(@"LiveKit: route changed (reason=%lu) outputs=%@",
               (unsigned long)reason.unsignedIntegerValue,
               [outputs componentsJoinedByString:@", "]);
-        LiveKitRouteChangeCallback callback = s_routeChangeCallback;
-        if (callback != NULL) {
-            callback();
-        }
     }];
 }
 
@@ -384,22 +373,6 @@ static void LiveKit_CacheSessionStateIfNeeded() {
     s_hasCachedState = YES;
     NSLog(@"LiveKit: cached audio session state: category=%@, mode=%@, options=%lu",
           s_cachedCategory, s_cachedMode, (unsigned long)s_cachedCategoryOptions);
-}
-
-/// Maps an AVAudioSessionPort type to the C# AudioDeviceKind numbering
-/// (Unknown=0, Earpiece=1, Speaker=2, WiredHeadset=3, Bluetooth=4, Usb=5,
-/// HearingAid=6). Do not renumber. AVAudioSession has no dedicated hearing-aid
-/// port type, so 6 is never produced here; AirPlay/HDMI/CarAudio and other
-/// unroutable-by-us ports map to Unknown.
-static int LiveKit_OutputKindForPortType(NSString* portType) {
-    if ([portType isEqualToString:AVAudioSessionPortBuiltInReceiver]) return 1;
-    if ([portType isEqualToString:AVAudioSessionPortBuiltInSpeaker]) return 2;
-    if ([portType isEqualToString:AVAudioSessionPortHeadphones]) return 3;
-    if ([portType isEqualToString:AVAudioSessionPortBluetoothA2DP] ||
-        [portType isEqualToString:AVAudioSessionPortBluetoothHFP] ||
-        [portType isEqualToString:AVAudioSessionPortBluetoothLE]) return 4;
-    if ([portType isEqualToString:AVAudioSessionPortUSBAudio]) return 5;
-    return 0;
 }
 
 extern "C" {
@@ -490,9 +463,9 @@ void LiveKit_SetAudioEnabled(bool enabled) {
 }
 
 /// Sets whether the loudspeaker is preferred over the earpiece for the built-in
-/// outputs and live-applies the resulting config (see the state table). External
-/// devices (wired, Bluetooth) always take priority over both; this only decides
-/// where audio goes when no external device is connected.
+/// outputs while a call is connected and live-applies the resulting config (see
+/// the state table). External devices (wired, Bluetooth) always take priority over
+/// both; this only decides where audio goes when no external device is connected.
 void LiveKit_SetSpeakerPreferred(bool preferred) {
     BOOL value = preferred ? YES : NO;
     if (s_speakerPreferred == value) {
@@ -519,33 +492,6 @@ void LiveKit_SetSessionState(int state) {
     if (s_liveKitConfigured) {
         LiveKit_ApplySessionConfig(@"session state", YES);
     }
-}
-
-/// Registers (or clears, with NULL) the callback invoked on the main queue
-/// whenever the audio route changes. The callback carries no payload; the C#
-/// side re-queries LiveKit_GetCurrentOutputRoutes.
-void LiveKit_SetRouteChangeCallback(LiveKitRouteChangeCallback callback) {
-    s_routeChangeCallback = callback;
-}
-
-/// Returns the current output route as newline-separated "kind\tname\tuid"
-/// entries (kind per LiveKit_OutputKindForPortType). The caller must release the
-/// returned buffer with LiveKit_FreeRouteString.
-char* LiveKit_GetCurrentOutputRoutes() {
-    NSMutableString* result = [NSMutableString string];
-    for (AVAudioSessionPortDescription* port in
-         [AVAudioSession sharedInstance].currentRoute.outputs) {
-        [result appendFormat:@"%d\t%@\t%@\n",
-                             LiveKit_OutputKindForPortType(port.portType),
-                             port.portName ?: @"",
-                             port.UID ?: @""];
-    }
-    return strdup(result.UTF8String);
-}
-
-/// Frees a buffer returned by LiveKit_GetCurrentOutputRoutes.
-void LiveKit_FreeRouteString(char* str) {
-    free(str);
 }
 
 /// Restores the audio session Unity had before LiveKit touched it (or the ambient

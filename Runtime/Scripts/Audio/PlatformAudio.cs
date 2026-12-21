@@ -52,34 +52,15 @@ namespace LiveKit
         /// </summary>
         [DllImport("__Internal")]
         internal static extern void LiveKit_SetSessionState(int state);
+
+        /// <summary>
+        /// Sets whether the loudspeaker is preferred over the earpiece for the built-in
+        /// outputs while a call is connected (see the state table in LiveKitAudioSession.mm).
+        /// </summary>
+        [DllImport("__Internal")]
+        internal static extern void LiveKit_SetSpeakerPreferred([MarshalAs(UnmanagedType.I1)] bool preferred);
     }
 #endif
-
-    /// <summary>
-    /// The kind of audio device (<see cref="AudioDevice.Kind"/>). Reported for playout
-    /// devices on mobile platforms and used to rank the automatic routing policy there
-    /// (see <see cref="PlatformAudio.PlayoutPreference"/>).
-    ///
-    /// The numeric values mirror the planned FFI protocol enum of the same name one-to-one
-    /// so a future FFI-backed implementation maps without translation. Do not renumber.
-    /// </summary>
-    public enum AudioDeviceKind
-    {
-        /// <summary>The platform did not report a device type.</summary>
-        Unknown = 0,
-        /// <summary>The phone's built-in earpiece (receiver).</summary>
-        Earpiece = 1,
-        /// <summary>The built-in loudspeaker.</summary>
-        Speaker = 2,
-        /// <summary>A wired headset or headphones.</summary>
-        WiredHeadset = 3,
-        /// <summary>A Bluetooth audio device.</summary>
-        Bluetooth = 4,
-        /// <summary>A USB audio device.</summary>
-        Usb = 5,
-        /// <summary>A hearing aid.</summary>
-        HearingAid = 6,
-    }
 
     /// <summary>
     /// Information about an audio device (microphone or speaker).
@@ -96,21 +77,6 @@ namespace LiveKit
         /// over index for device selection.
         /// </summary>
         public string Guid;
-        /// <summary>
-        /// The kind of device this entry represents. Classified by the routing backend
-        /// for playout devices — on iOS from the audio session's current route, on
-        /// Android 12 (API 31) and newer from the communication-device list; <see
-        /// cref="AudioDeviceKind.Unknown"/> where the platform does not report a type
-        /// (recording devices, desktop, older Android).
-        /// </summary>
-        public AudioDeviceKind Kind;
-        /// <summary>
-        /// Whether this device is the active output route. Reported by the routing
-        /// backend for playout devices on iOS and on Android 12 (API 31) and newer;
-        /// always false where no backend reports selection state (recording devices,
-        /// desktop, older Android).
-        /// </summary>
-        public bool IsSelected;
     }
 
     /// <summary>
@@ -135,9 +101,12 @@ namespace LiveKit
     {
         internal readonly FfiHandle Handle;
         private readonly PlatformAudioInfo _info;
-        private readonly IRouteController _routeController;
         private readonly SynchronizationContext _syncContext;
-        private List<AudioDeviceKind> _playoutPreference = new List<AudioDeviceKind>(DefaultPlayoutPreference);
+#if UNITY_ANDROID && !UNITY_EDITOR
+        // Null below Android 12 (API 31): no routing backend there.
+        private readonly AndroidCallSession _androidSession;
+#endif
+        private bool _preferSpeakerOutput = true;
         private bool _disposed = false;
         // Whether we last asked the ADM to record: set after a successful StartRecording,
         // cleared by StopRecording and Dispose. It mirrors our requests, not the ADM's own
@@ -167,14 +136,6 @@ namespace LiveKit
             IOSAudioSessionHelper.LiveKit_SetSessionState(state);
         }
 #endif
-
-        private static readonly AudioDeviceKind[] DefaultPlayoutPreference =
-        {
-            AudioDeviceKind.Bluetooth,
-            AudioDeviceKind.WiredHeadset,
-            AudioDeviceKind.Speaker,
-            AudioDeviceKind.Earpiece,
-        };
 
         /// <summary>
         /// Number of available recording (microphone) devices.
@@ -225,7 +186,7 @@ namespace LiveKit
         /// usual pattern, to keep a single ADM alive across calls — holds no call
         /// session until a call actually starts. On Android 12+ that session is
         /// <c>MODE_IN_COMMUNICATION</c> plus the output route pin per
-        /// <see cref="PlayoutPreference"/>; on iOS it is WebRTC's voice-processing
+        /// <see cref="PreferSpeakerOutput"/>; on iOS it is WebRTC's voice-processing
         /// unit. Construction itself changes no audio mode and pins no route.
         /// </summary>
         /// <exception cref="InvalidOperationException">
@@ -254,8 +215,11 @@ namespace LiveKit
             try
             {
                 _syncContext = SynchronizationContext.Current;
-                _routeController = CreateRouteController();
-                _routeController.DevicesChanged += OnRouteControllerDevicesChanged;
+#if UNITY_IOS && !UNITY_EDITOR
+                IOSAudioSessionHelper.LiveKit_SetSpeakerPreferred(_preferSpeakerOutput);
+#elif UNITY_ANDROID && !UNITY_EDITOR
+                _androidSession = AndroidCallSession.Create(_preferSpeakerOutput);
+#endif
 
                 // The call audio session follows Room connections from here on. Applied
                 // unconditionally: an instance created while a room is already connected
@@ -268,10 +232,12 @@ namespace LiveKit
             }
             catch
             {
-                // Without this, a route-controller failure would leak the FFI handle
+                // Without this, a session setup failure would leak the FFI handle
                 // until the SafeHandle finalizer eventually reclaims it.
                 Room.ConnectedRoomCountChanged -= OnConnectedRoomCountChanged;
-                _routeController?.Dispose();
+#if UNITY_ANDROID && !UNITY_EDITOR
+                _androidSession?.Dispose();
+#endif
                 Handle.Dispose();
                 throw;
             }
@@ -285,17 +251,6 @@ namespace LiveKit
 #endif
         }
 
-        private IRouteController CreateRouteController()
-        {
-#if UNITY_ANDROID && !UNITY_EDITOR
-            return AndroidRouteController.Create(this, _playoutPreference);
-#elif UNITY_IOS && !UNITY_EDITOR
-            return new IosRouteController(this, _playoutPreference);
-#else
-            return new DesktopRouteController(this);
-#endif
-        }
-
         /// <summary>
         /// Gets the lists of available recording and playout devices.
         ///
@@ -303,31 +258,20 @@ namespace LiveKit
         /// - Desktop (Windows/macOS/Linux): returns the full list of microphones and
         ///   speakers reported by the OS. Devices can be selected with
         ///   <see cref="SetRecordingDevice(string)"/> / <see cref="SetPlayoutDevice(string)"/>.
-        /// - iOS: the playout list is the audio session's current output route (usually
-        ///   one device, with <see cref="AudioDevice.Kind"/> and
-        ///   <see cref="AudioDevice.IsSelected"/> set) — iOS does not enumerate every
-        ///   reachable output device, and <see cref="SetPlayoutDevice(string)"/> has no
-        ///   effect there. The recording list is a single placeholder entry for the OS
-        ///   default input.
-        /// - Android 12 (API 31) and newer: the playout list contains the available
-        ///   communication devices with <see cref="AudioDevice.Kind"/> and
-        ///   <see cref="AudioDevice.IsSelected"/> set; entries can be routed to with
-        ///   <see cref="SetPlayoutDevice(string)"/>. The recording list stays a single placeholder
-        ///   entry for the OS default input — input routing follows the selected
-        ///   communication device.
-        /// - Older Android: returns a single placeholder entry at index 0 for each list,
-        ///   representing the system's currently selected default input/output. The OS
-        ///   owns audio routing (AudioManager), so individual devices are not enumerated
-        ///   and selecting one is a no-op (see <see cref="SetRecordingDevice(string)"/> /
-        ///   <see cref="SetPlayoutDevice(string)"/>).
+        /// - iOS and Android: returns a single placeholder entry at index 0 for each
+        ///   list, representing the system's currently selected default input/output.
+        ///   The OS owns audio routing on these platforms (AVAudioSession on iOS,
+        ///   AudioManager on Android), so individual devices are not enumerated and
+        ///   selecting one has no effect (see <see cref="SetRecordingDevice(string)"/> /
+        ///   <see cref="SetPlayoutDevice(string)"/>); use <see cref="PreferSpeakerOutput"/>
+        ///   to choose between the built-in outputs.
         /// </summary>
         /// <returns>
         /// A tuple containing:
         /// - Recording: List of available microphones (on iOS/Android, a single
         ///   placeholder for the OS default input)
-        /// - Playout: List of available speakers/headphones (on iOS, the current output
-        ///   route; on pre-API-31 Android, a single placeholder for the OS default
-        ///   output)
+        /// - Playout: List of available speakers/headphones (on iOS/Android, a single
+        ///   placeholder for the OS default output)
         /// </returns>
         /// <exception cref="InvalidOperationException">
         /// Thrown if device enumeration failed.
@@ -335,16 +279,6 @@ namespace LiveKit
         public (List<AudioDevice> Recording, List<AudioDevice> Playout) GetDevices()
         {
             ThrowIfDisposed();
-            return _routeController.GetDevices();
-        }
-
-        /// <summary>
-        /// Device enumeration through the FFI, shared by the route controllers.
-        /// <see cref="AudioDevice.Kind"/> and <see cref="AudioDevice.IsSelected"/> are not
-        /// reported by the FFI and stay at their defaults (Unknown / false).
-        /// </summary>
-        internal (List<AudioDevice> Recording, List<AudioDevice> Playout) GetDevicesViaFfi()
-        {
             using var request = FFIBridge.Instance.NewRequest<GetAudioDevicesRequest>();
             request.request.PlatformAudioHandle = (ulong)Handle.DangerousGetHandle();
 
@@ -378,108 +312,45 @@ namespace LiveKit
         }
 
         /// <summary>
-        /// Ranked automatic output routing policy, most preferred first. When no explicit
-        /// output override is active (<see cref="SetPlayoutDevice(string)"/>), the platform
-        /// routes to the highest-ranked kind that has a connected device.
+        /// Whether call audio prefers the built-in loudspeaker over the earpiece.
+        /// Default: true.
         ///
-        /// Default: Bluetooth > WiredHeadset > Speaker > Earpiece.
+        /// External outputs (Bluetooth, wired and USB headsets, hearing aids) always take
+        /// priority: this only decides where call audio plays when none is connected. A
+        /// speakerphone toggle is flipping this value. Changes apply immediately, including
+        /// mid-call. The route is duplex on mobile: the OS pairs the microphone with it.
         ///
-        /// Platform notes: on iOS, external devices (Bluetooth, wired) always take priority
-        /// over the built-in outputs, so the Speaker/Earpiece relative order is the only part
-        /// of the ranking with an effect; it is applied through the audio session mode and
-        /// takes effect immediately, including mid-call. On Android the full ranking applies:
-        /// the backend routes to the highest-ranked available kind on Android 12 (API 31)
-        /// and newer, and kinds missing from the list are never auto-selected (when
-        /// nothing ranked is available the OS default route applies). The selected route
-        /// is duplex on both mobile platforms: the OS pairs the microphone with it (see
-        /// <see cref="SetPlayoutDevice(string)"/>). On desktop, output is selected per
-        /// device (<see cref="SetPlayoutDevice(string)"/>) and the ranking has no routing
-        /// effect.
-        /// On older Android versions (routing backend not implemented there) the value
-        /// is stored and round-trips, but has no routing effect either.
+        /// Platform notes:
+        /// - iOS: applied while a <see cref="Room"/> is connected, through the audio
+        ///   session mode while recording (video chat for the loudspeaker, voice chat for
+        ///   the earpiece) and the default-to-speaker option otherwise. Outside a call the
+        ///   session always defaults to the loudspeaker, so other app audio never plays
+        ///   from the earpiece. When several external devices are connected, the OS
+        ///   picks among them. A change while recording rebuilds the voice-processing
+        ///   unit, which causes a brief audio gap.
+        /// - Android 12 (API 31) and newer: applied while a <see cref="Room"/> is
+        ///   connected, by pinning the communication device to the first available of
+        ///   Bluetooth, wired headset, USB headset, hearing aid, then the preferred
+        ///   built-in output. Outside a call the platform's own routing applies.
+        /// - Older Android and desktop: no effect; the value is stored and round-trips.
         /// </summary>
-        /// <exception cref="ArgumentNullException">Thrown if set to null.</exception>
-        /// <exception cref="ArgumentException">
-        /// Thrown if the list contains <see cref="AudioDeviceKind.Unknown"/> or duplicates.
-        /// </exception>
-        public IReadOnlyList<AudioDeviceKind> PlayoutPreference
+        public bool PreferSpeakerOutput
         {
             get
             {
                 ThrowIfDisposed();
-                return _playoutPreference.AsReadOnly();
+                return _preferSpeakerOutput;
             }
             set
             {
                 ThrowIfDisposed();
-                if (value == null)
-                    throw new ArgumentNullException(nameof(value));
-
-                var ranked = new List<AudioDeviceKind>(value.Count);
-                foreach (var kind in value)
-                {
-                    if (kind == AudioDeviceKind.Unknown)
-                        throw new ArgumentException(
-                            "PlayoutPreference cannot contain AudioDeviceKind.Unknown", nameof(value));
-                    if (ranked.Contains(kind))
-                        throw new ArgumentException(
-                            $"PlayoutPreference contains {kind} more than once", nameof(value));
-                    ranked.Add(kind);
-                }
-
-                _playoutPreference = ranked;
-                _routeController.ApplyPlayoutPreference(_playoutPreference.AsReadOnly());
+                _preferSpeakerOutput = value;
+#if UNITY_IOS && !UNITY_EDITOR
+                IOSAudioSessionHelper.LiveKit_SetSpeakerPreferred(value);
+#elif UNITY_ANDROID && !UNITY_EDITOR
+                _androidSession?.ApplySpeakerPreference(value);
+#endif
             }
-        }
-
-        /// <summary>
-        /// Clears the sticky override set by <see cref="SetPlayoutDevice(string)"/> so the
-        /// automatic <see cref="PlayoutPreference"/> policy applies again.
-        ///
-        /// Platform notes: on desktop there is no automatic policy to fall back to yet, so
-        /// clearing keeps the currently selected device (no-op). On Android 12 (API 31)
-        /// and newer the automatic policy re-routes immediately. On older Android
-        /// versions and on iOS no override can exist (<see cref="SetPlayoutDevice(string)"/>
-        /// is ignored there), so this is a no-op too.
-        /// </summary>
-        public void ClearPlayoutDeviceSelection()
-        {
-            ThrowIfDisposed();
-            _routeController.ClearPlayoutDeviceSelection();
-        }
-
-        /// <summary>
-        /// Raised when the set of available audio devices changes, with the current playout
-        /// and recording device lists. Raised on the Unity main thread.
-        ///
-        /// On iOS this fires when the audio session's output route changes (headset
-        /// plugged/unplugged, Bluetooth connected, speaker/earpiece switches); the playout
-        /// list is the new route. On Android it is raised by the routing backend
-        /// (Android 12/API 31 and newer) when the available communication devices or the
-        /// active route change, driven by the OS device add/remove and
-        /// communication-device callbacks (no polling). Desktop hot-plug events are not
-        /// implemented yet in
-        /// this version, so the event is never raised there. Subscribing and
-        /// unsubscribing is safe at any time, including after <see cref="Dispose"/>.
-        /// </summary>
-        public event Action<IReadOnlyList<AudioDevice>, IReadOnlyList<AudioDevice>> DevicesChanged;
-
-        private void OnRouteControllerDevicesChanged(
-            IReadOnlyList<AudioDevice> playout, IReadOnlyList<AudioDevice> recording)
-        {
-            if (_disposed) return;
-
-            if (_syncContext != null && _syncContext != SynchronizationContext.Current)
-            {
-                _syncContext.Post(_ =>
-                {
-                    if (!_disposed)
-                        DevicesChanged?.Invoke(playout, recording);
-                }, null);
-                return;
-            }
-
-            DevicesChanged?.Invoke(playout, recording);
         }
 
         /// <summary>
@@ -510,9 +381,8 @@ namespace LiveKit
         /// - Desktop (Windows/macOS/Linux): selects the ADM recording device, independently
         ///   of the playout device.
         /// - Android and iOS: no effect (a warning is logged) — the OS pairs the microphone
-        ///   with the call route, so the mic follows <see cref="SetPlayoutDevice(string)"/> /
-        ///   <see cref="PlayoutPreference"/> on Android and the active audio session route
-        ///   on iOS. <see cref="GetDevices"/> only exposes a single placeholder entry
+        ///   with the active call route (see <see cref="PreferSpeakerOutput"/>).
+        ///   <see cref="GetDevices"/> only exposes a single placeholder entry
         ///   (index 0) for the OS default input there, so there is nothing else to select;
         ///   this overload never throws on these platforms.
         /// </summary>
@@ -532,7 +402,7 @@ namespace LiveKit
 #elif UNITY_ANDROID && !UNITY_EDITOR
             Utils.Warning(
                 "PlatformAudio.SetRecordingDevice has no effect on Android: the OS pairs the microphone " +
-                "with the call route selected by SetPlayoutDevice / PlayoutPreference.");
+                "with the active call route.");
 #else
             using var request = FFIBridge.Instance.NewRequest<SetRecordingDeviceRequest>();
             request.request.PlatformAudioHandle = (ulong)Handle.DangerousGetHandle();
@@ -571,57 +441,29 @@ namespace LiveKit
         }
 
         /// <summary>
-        /// Routes audio output to the playout device with the given ID
-        /// (<see cref="AudioDevice.Guid"/> from <see cref="GetDevices"/>) as a sticky
-        /// override of the automatic <see cref="PlayoutPreference"/> policy: the route stays
-        /// on the device until <see cref="ClearPlayoutDeviceSelection"/> is called.
+        /// Sets the playout device (speaker/headphones) by device ID (GUID).
         ///
         /// Platform notes:
         /// - Desktop (Windows/macOS/Linux): selects the ADM playout device.
-        /// - Android 12 (API 31) and newer: pins the device as the communication device.
-        ///   This selects the call route, not only the output: Android pairs the microphone
-        ///   with the communication device (a Bluetooth headset's own mic; the built-in mic
-        ///   when the speaker is pinned, even with a wired headset plugged in; the headset
-        ///   mic for the earpiece or a wired headset) and moves a running capture along.
-        ///   The override is dropped once the device disappears from the playout list
-        ///   (automatic policy resumes). While no <see cref="Room"/> is connected the
-        ///   choice is only recorded — no pin is issued, and <see cref="GetDevices"/> /
-        ///   <see cref="DevicesChanged"/> keep reporting the platform's own route — until
-        ///   a room connects and the SDK takes the call session. There is deliberately no
-        ///   pending flag for that deferral: the app holds both inputs (its own
-        ///   SetPlayoutDevice call and its own room connection), so a pre-call device
-        ///   picker should treat its last selection as the pending choice and confirm
-        ///   application through the existing surface — once the room is connected and
-        ///   the pin lands, the device's <see cref="AudioDevice.IsSelected"/>
-        ///   flips in <see cref="GetDevices"/> / <see cref="DevicesChanged"/>. A deferred
-        ///   choice is dropped for good when its device disappears before the session is
-        ///   enabled (the same drop-on-disappear rule as an active pin), observable as the
-        ///   device leaving the playout list in the same events. Because the override
-        ///   shadows <see cref="PlayoutPreference"/> until cleared, do not call this at
-        ///   startup to "pick the default": let the ranking route, and call this only on
-        ///   an explicit user choice.
-        /// - iOS: no effect (a warning is logged) — the OS owns output route selection.
-        ///   Present the system route picker (AVRoutePickerView) instead, or use
-        ///   <see cref="PlayoutPreference"/> for the built-in outputs.
-        /// - Older Android: no effect (a warning is logged) — no routing backend there.
+        /// - Android and iOS: no effect (a warning is logged) — the OS owns output routing.
+        ///   Use <see cref="PreferSpeakerOutput"/> to choose between the built-in outputs;
+        ///   on iOS the system route picker (AVRoutePickerView) lets the user pick any
+        ///   output. <see cref="GetDevices"/> only exposes a single placeholder entry
+        ///   (index 0) for the OS default output there; this overload never throws on
+        ///   these platforms.
         /// </summary>
         /// <param name="deviceId">Device ID/GUID from GetDevices().Playout[i].Guid</param>
         /// <exception cref="InvalidOperationException">
-        /// Thrown if the ID does not match a current playout device (desktop, Android 12+)
-        /// or the selection failed.
+        /// Thrown if the device is not found or the operation failed.
         /// </exception>
         public void SetPlayoutDevice(string deviceId)
         {
             ThrowIfDisposed();
-            _routeController.SetPlayoutDevice(deviceId);
-        }
-
-        /// <summary>
-        /// Playout device selection through the FFI (the ADM's own device list), used by
-        /// the desktop route controller.
-        /// </summary>
-        internal void SetPlayoutDeviceViaFfi(string deviceId)
-        {
+#if (UNITY_IOS || UNITY_ANDROID) && !UNITY_EDITOR
+            Utils.Warning(
+                "PlatformAudio.SetPlayoutDevice has no effect on mobile: the OS owns output routing. " +
+                "Use PreferSpeakerOutput to choose between the loudspeaker and the earpiece.");
+#else
             using var request = FFIBridge.Instance.NewRequest<SetPlayoutDeviceRequest>();
             request.request.PlatformAudioHandle = (ulong)Handle.DangerousGetHandle();
             request.request.DeviceId = deviceId;
@@ -633,6 +475,7 @@ namespace LiveKit
                 throw new InvalidOperationException($"Failed to set playout device: {res.SetPlayoutDevice.Error}");
 
             Utils.Debug($"PlatformAudio: set playout device to {deviceId}");
+#endif
         }
 
         /// <summary>
@@ -645,7 +488,7 @@ namespace LiveKit
         /// capture — a capture opened while the prompt is pending would record silence.
         /// This turns on the system's recording privacy indicator (e.g., on macOS/iOS).
         /// On iOS this also switches the audio session to its recording state
-        /// (voice/video-chat mode per <see cref="PlayoutPreference"/>, enabling
+        /// (voice/video-chat mode per <see cref="PreferSpeakerOutput"/>, enabling
         /// hardware echo cancellation).
         /// </summary>
         /// <exception cref="InvalidOperationException">
@@ -717,8 +560,10 @@ namespace LiveKit
             // the app's MODE_IN_COMMUNICATION request — and with it the
             // communication-device pin — is only honored while the app has active
             // voice-communication capture, so the platform may have moved the route
-            // while it was un-owned. No-op on the other backends.
-            _routeController.ApplyPlayoutPreference(_playoutPreference.AsReadOnly());
+            // while it was un-owned.
+#if UNITY_ANDROID && !UNITY_EDITOR
+            _androidSession?.ApplySpeakerPreference(_preferSpeakerOutput);
+#endif
 
             // Ensures this method is always a valid iterator even when the PLATFORM_ANDROID
             // branch is compiled out (no `yield return` would otherwise be reachable on
@@ -802,11 +647,10 @@ namespace LiveKit
         // audio survives a hang-up.
         //
         // On Android 12 (API 31) and newer this gates the voice-communication audio
-        // session the routing backend holds: while taken the SDK requests
-        // MODE_IN_COMMUNICATION and keeps the output route pinned per PlayoutPreference;
+        // session AndroidCallSession holds: while taken the SDK requests
+        // MODE_IN_COMMUNICATION and keeps the output route pinned per PreferSpeakerOutput;
         // while released it holds neither, so the OS applies its normal routing and the
-        // call session covers the call rather than the lifetime of this instance. Device
-        // enumeration and DevicesChanged keep working either way. Releasing does not
+        // call session covers the call rather than the lifetime of this instance. Releasing does not
         // stop the ADM or the capture: StopRecording stays the app's call at the end of
         // a call — an active capture without the session is what lets the platform take
         // routing back (see StartRecording).
@@ -820,8 +664,9 @@ namespace LiveKit
             IOSAudioSessionHelper.LiveKit_SetAudioEnabled(enabled);
             _iosSessionAudioEnabled = enabled;
             UpdateIosSessionState();
+#elif UNITY_ANDROID && !UNITY_EDITOR
+            _androidSession?.SetSessionAudioEnabled(enabled);
 #endif
-            _routeController.SetSessionAudioEnabled(enabled);
             Utils.Debug($"PlatformAudio: call audio session {(enabled ? "taken" : "released")} ({Room.ConnectedRoomCount} connected room(s))");
         }
 
@@ -832,16 +677,16 @@ namespace LiveKit
         /// PlatformAudio instance.
         ///
         /// Disposing is idempotent. After disposal every public member throws
-        /// <see cref="ObjectDisposedException"/>, except subscribing to /
-        /// unsubscribing from <see cref="DevicesChanged"/>, which stays safe.
+        /// <see cref="ObjectDisposedException"/>.
         /// </summary>
         public void Dispose()
         {
             if (_disposed) return;
             _disposed = true;
             Room.ConnectedRoomCountChanged -= OnConnectedRoomCountChanged;
-            _routeController.DevicesChanged -= OnRouteControllerDevicesChanged;
-            _routeController.Dispose();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            _androidSession?.Dispose();
+#endif
             Handle.Dispose();
             _isRecording = false;
 

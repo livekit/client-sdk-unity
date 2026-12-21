@@ -103,50 +103,16 @@ namespace LiveKit.PlayModeTests
         }
 
         [UnityTest]
-        public IEnumerator PlayoutPreference_DefaultsAndRoundtrips()
+        public IEnumerator PreferSpeakerOutput_DefaultsAndRoundtrips()
         {
             using var platformAudio = PlatformAudioTestHelper.TryCreateOrIgnore();
 
-            // Documented default ranking.
-            CollectionAssert.AreEqual(
-                new[]
-                {
-                    AudioDeviceKind.Bluetooth,
-                    AudioDeviceKind.WiredHeadset,
-                    AudioDeviceKind.Speaker,
-                    AudioDeviceKind.Earpiece,
-                },
-                platformAudio.PlayoutPreference);
+            Assert.IsTrue(platformAudio.PreferSpeakerOutput, "documented default is the loudspeaker");
 
-            // Set/get roundtrip preserves order and content.
-            var ranked = new[] { AudioDeviceKind.Usb, AudioDeviceKind.Speaker, AudioDeviceKind.Bluetooth };
-            platformAudio.PlayoutPreference = ranked;
-            CollectionAssert.AreEqual(ranked, platformAudio.PlayoutPreference);
-
-            yield break;
-        }
-
-        [UnityTest]
-        public IEnumerator PlayoutPreference_RejectsInvalidLists()
-        {
-            using var platformAudio = PlatformAudioTestHelper.TryCreateOrIgnore();
-
-            Assert.Throws<ArgumentNullException>(() => platformAudio.PlayoutPreference = null);
-            Assert.Throws<ArgumentException>(() =>
-                platformAudio.PlayoutPreference = new[] { AudioDeviceKind.Unknown });
-            Assert.Throws<ArgumentException>(() =>
-                platformAudio.PlayoutPreference = new[] { AudioDeviceKind.Speaker, AudioDeviceKind.Speaker });
-
-            // A rejected assignment leaves the stored preference untouched.
-            CollectionAssert.AreEqual(
-                new[]
-                {
-                    AudioDeviceKind.Bluetooth,
-                    AudioDeviceKind.WiredHeadset,
-                    AudioDeviceKind.Speaker,
-                    AudioDeviceKind.Earpiece,
-                },
-                platformAudio.PlayoutPreference);
+            platformAudio.PreferSpeakerOutput = false;
+            Assert.IsFalse(platformAudio.PreferSpeakerOutput);
+            platformAudio.PreferSpeakerOutput = true;
+            Assert.IsTrue(platformAudio.PreferSpeakerOutput);
 
             yield break;
         }
@@ -156,40 +122,13 @@ namespace LiveKit.PlayModeTests
         {
             using var platformAudio = PlatformAudioTestHelper.TryCreateOrIgnore();
 
-#if UNITY_IOS && !UNITY_EDITOR
-            // iOS ignores the call (with a warning): the OS owns route selection.
+#if (UNITY_IOS || UNITY_ANDROID) && !UNITY_EDITOR
+            // Mobile ignores the call (with a warning): the OS owns output routing.
             Assert.DoesNotThrow(() => platformAudio.SetPlayoutDevice("no-such-guid"));
-#elif UNITY_ANDROID && !UNITY_EDITOR
-            // Android 12+ validates against the communication-device list; older Android has
-            // no routing backend and ignores the call.
-            var sdkInt = new UnityEngine.AndroidJavaClass("android.os.Build$VERSION").GetStatic<int>("SDK_INT");
-            if (sdkInt >= 31)
-                Assert.Throws<InvalidOperationException>(() => platformAudio.SetPlayoutDevice("no-such-guid"));
-            else
-                Assert.DoesNotThrow(() => platformAudio.SetPlayoutDevice("no-such-guid"));
 #else
             // Desktop: the FFI validates the id against the ADM's device list.
             Assert.Throws<InvalidOperationException>(() => platformAudio.SetPlayoutDevice("no-such-guid"));
 #endif
-
-            // Clearing is always safe, whether or not an override exists.
-            Assert.DoesNotThrow(() => platformAudio.ClearPlayoutDeviceSelection());
-
-            yield break;
-        }
-
-        [UnityTest]
-        public IEnumerator DevicesChanged_SubscribeUnsubscribe_SafeAcrossDispose()
-        {
-            var platformAudio = PlatformAudioTestHelper.TryCreateOrIgnore();
-
-            Action<IReadOnlyList<AudioDevice>, IReadOnlyList<AudioDevice>> handler = (playout, recording) => { };
-            platformAudio.DevicesChanged += handler;
-            platformAudio.Dispose();
-
-            Assert.DoesNotThrow(() => platformAudio.DevicesChanged -= handler);
-            Assert.DoesNotThrow(() => platformAudio.DevicesChanged += handler);
-            Assert.DoesNotThrow(() => platformAudio.Dispose());
 
             yield break;
         }
@@ -202,7 +141,7 @@ namespace LiveKit.PlayModeTests
             // the same session comes up working (an app's second call after tearing the
             // first one down).
             var first = PlatformAudioTestHelper.TryCreateOrIgnore();
-            first.PlayoutPreference = new[] { AudioDeviceKind.Usb };
+            first.PreferSpeakerOutput = false;
             first.Dispose();
 
             using var second = new PlatformAudio();
@@ -210,15 +149,7 @@ namespace LiveKit.PlayModeTests
 
             // Preference state is per instance: the first instance's mutation must not
             // leak into the fresh one.
-            CollectionAssert.AreEqual(
-                new[]
-                {
-                    AudioDeviceKind.Bluetooth,
-                    AudioDeviceKind.WiredHeadset,
-                    AudioDeviceKind.Speaker,
-                    AudioDeviceKind.Earpiece,
-                },
-                second.PlayoutPreference);
+            Assert.IsTrue(second.PreferSpeakerOutput);
 
             yield break;
         }
@@ -232,10 +163,8 @@ namespace LiveKit.PlayModeTests
             Assert.Throws<ObjectDisposedException>(() => _ = platformAudio.RecordingDeviceCount);
             Assert.Throws<ObjectDisposedException>(() => _ = platformAudio.PlayoutDeviceCount);
             Assert.Throws<ObjectDisposedException>(() => platformAudio.GetDevices());
-            Assert.Throws<ObjectDisposedException>(() => _ = platformAudio.PlayoutPreference);
-            Assert.Throws<ObjectDisposedException>(() =>
-                platformAudio.PlayoutPreference = new[] { AudioDeviceKind.Speaker });
-            Assert.Throws<ObjectDisposedException>(() => platformAudio.ClearPlayoutDeviceSelection());
+            Assert.Throws<ObjectDisposedException>(() => _ = platformAudio.PreferSpeakerOutput);
+            Assert.Throws<ObjectDisposedException>(() => platformAudio.PreferSpeakerOutput = false);
             Assert.Throws<ObjectDisposedException>(() => platformAudio.SetRecordingDevice((uint)0));
             Assert.Throws<ObjectDisposedException>(() => platformAudio.SetRecordingDevice(""));
             Assert.Throws<ObjectDisposedException>(() => platformAudio.SetPlayoutDevice((uint)0));
@@ -246,8 +175,7 @@ namespace LiveKit.PlayModeTests
             var start = platformAudio.StartRecording();
             Assert.Throws<ObjectDisposedException>(() => start.MoveNext());
 
-            // The guards must not break dispose idempotency or event safety
-            // (DevicesChanged_SubscribeUnsubscribe_SafeAcrossDispose covers the rest).
+            // The guards must not break dispose idempotency.
             Assert.DoesNotThrow(() => platformAudio.Dispose());
 
             yield break;

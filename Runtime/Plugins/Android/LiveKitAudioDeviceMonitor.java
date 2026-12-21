@@ -3,7 +3,7 @@
 // AudioDeviceCallback is an abstract class and Unity's AndroidJavaProxy can only
 // implement Java interfaces, so the subclass has to live in Java. This class does
 // nothing but forward device add/remove notifications to the Listener interface,
-// which AndroidRouteController implements on the C# side through an AndroidJavaProxy.
+// which AndroidCallSession implements on the C# side through an AndroidJavaProxy.
 // Unity compiles this source as part of the Gradle build (Android plugin, source form).
 package io.livekit.unity;
 

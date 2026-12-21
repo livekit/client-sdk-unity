@@ -12,16 +12,15 @@ using UnityEngine;
 // cycled (e.g. a mute toggle) while the ADM stays alive; Dispose tears everything down in
 // dependency order.
 //
-// Output routing is owned by the SDK: PlatformAudio routes to the best available output
-// per its ranked PlayoutPreference (default: Bluetooth > wired headset > speaker >
-// earpiece) and keeps the route pinned across device changes while a call is in
-// progress. This controller only demonstrates the observability side by logging
-// DevicesChanged. On Android an active mic capture is what keeps the SDK's route
-// authoritative (since Android 13 the OS only honors an app's communication-mode request
-// while it has active voice-communication capture), so start the capture with
-// StartCapture when the call begins (even when joining muted) — it then stays open
-// across mute cycles until StopCapture when the call ends. See StartCapture and
-// Unpublish.
+// Output routing is owned by the SDK: during a call PlatformAudio plays through a
+// connected headset or Bluetooth device, otherwise through the loudspeaker
+// (PreferSpeakerOutput, default true; false prefers the earpiece, e.g. for a
+// speakerphone toggle), and follows device changes on its own. On Android an active mic
+// capture is what keeps the SDK's route authoritative (since Android 13 the OS only
+// honors an app's communication-mode request while it has active voice-communication
+// capture), so start the capture with StartCapture when the call begins (even when
+// joining muted) — it then stays open across mute cycles until StopCapture when the
+// call ends. See StartCapture and Unpublish.
 //
 // The ADM is created once at app start and kept alive across calls; the platform's call
 // audio session itself is held by the SDK only while a Room is connected, so nothing
@@ -53,11 +52,9 @@ public sealed class PlatformAudioController : IDisposable
         if (!InitializePlatformAudio())
             return false;
 
-        // The SDK routes output automatically from here on; the default
-        // PlatformAudio.PlayoutPreference ranking is already what a call app wants.
-        // A custom ranking would be a one-liner:
-        //   _platformAudio.PlayoutPreference = new[] { AudioDeviceKind.WiredHeadset, AudioDeviceKind.Speaker };
-        _platformAudio.DevicesChanged += OnDevicesChanged;
+        // The SDK routes output automatically from here on. A speakerphone toggle would be
+        // a one-liner:
+        //   _platformAudio.PreferSpeakerOutput = !_platformAudio.PreferSpeakerOutput;
         return true;
     }
 
@@ -174,10 +171,8 @@ public sealed class PlatformAudioController : IDisposable
     }
 
     // Creates PlatformAudio and logs the device lists. No device is selected here: the ADM
-    // starts on the OS default microphone and output, and output routing is left to the
-    // SDK's PlayoutPreference (SetPlayoutDevice is a sticky override on Android 12+ that
-    // would shadow the ranking for the whole session). Both selection verbs are reserved
-    // for an explicit user choice.
+    // starts on the OS default microphone and output, and on mobile the OS owns routing
+    // anyway (the selection verbs only log a warning there).
     bool InitializePlatformAudio()
     {
         try
@@ -201,26 +196,11 @@ public sealed class PlatformAudioController : IDisposable
         }
     }
 
-    // Demonstrates the SDK's routing observability: the routing backend raises
-    // DevicesChanged (on the Unity main thread) whenever the available devices or the
-    // active route change — headset plugged/unplugged, Bluetooth connected, the route
-    // re-pinned after a device disappeared. An app would refresh its device picker here.
-    void OnDevicesChanged(IReadOnlyList<AudioDevice> playout, IReadOnlyList<AudioDevice> recording)
-    {
-        Debug.Log("[PlatformAudioController] Audio devices changed.\n"
-            + FormatDeviceLists(playout, recording));
-    }
-
     static string FormatDeviceLists(IReadOnlyList<AudioDevice> playout, IReadOnlyList<AudioDevice> recording)
     {
         var sb = new StringBuilder("Playout devices:");
         foreach (var device in playout)
-        {
-            sb.Append($"\n  [{device.Index}] {device.Name} (kind={device.Kind}");
-            if (device.IsSelected)
-                sb.Append(", selected");
-            sb.Append(')');
-        }
+            sb.Append($"\n  [{device.Index}] {device.Name}");
         sb.Append("\nRecording devices:");
         foreach (var device in recording)
             sb.Append($"\n  [{device.Index}] {device.Name}");
@@ -234,7 +214,6 @@ public sealed class PlatformAudioController : IDisposable
 
         if (_platformAudio != null)
         {
-            _platformAudio.DevicesChanged -= OnDevicesChanged;
             _platformAudio.Dispose();
             _platformAudio = null;
         }
