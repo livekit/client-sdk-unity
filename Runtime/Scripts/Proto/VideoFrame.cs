@@ -169,10 +169,12 @@ namespace LiveKit.Proto {
     [pbr::OriginalName("VIDEO_ROTATION_270")] _270 = 3,
   }
 
-  /// <summary>
-  /// Values of this enum must not be changed
-  /// It is used to serialize a rtc.VideoFrame on Python
-  /// </summary>
+  /**
+   * <summary>
+   *  Values of this enum must not be changed
+   *  It is used to serialize a rtc.VideoFrame on Python
+   * </summary>
+   */
   public enum VideoBufferType {
     [pbr::OriginalName("RGBA")] Rgba = 0,
     [pbr::OriginalName("ABGR")] Abgr = 1,
@@ -201,10 +203,12 @@ namespace LiveKit.Proto {
   #endregion
 
   #region Messages
-  /// <summary>
-  /// Create a new VideoStream
-  /// VideoStream is used to receive video frames from a track
-  /// </summary>
+  /**
+   * <summary>
+   *  Create a new VideoStream
+   *  VideoStream is used to receive video frames from a track
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class NewVideoStreamRequest : pb::IMessage<NewVideoStreamRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -315,9 +319,11 @@ namespace LiveKit.Proto {
     private readonly static global::LiveKit.Proto.VideoBufferType FormatDefaultValue = global::LiveKit.Proto.VideoBufferType.Rgba;
 
     private global::LiveKit.Proto.VideoBufferType format_;
-    /// <summary>
-    /// Get the frame on a specific format
-    /// </summary>
+    /**
+     * <summary>
+     *  Get the frame on a specific format
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.VideoBufferType Format {
@@ -345,9 +351,11 @@ namespace LiveKit.Proto {
     private readonly static bool NormalizeStrideDefaultValue = false;
 
     private bool normalizeStride_;
-    /// <summary>
-    /// if true, stride will be set to width/chroma_width
-    /// </summary>
+    /**
+     * <summary>
+     *  if true, stride will be set to width/chroma_width
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool NormalizeStride {
@@ -375,16 +383,18 @@ namespace LiveKit.Proto {
     private readonly static uint QueueSizeFramesDefaultValue = 0;
 
     private uint queueSizeFrames_;
-    /// <summary>
-    /// Maximum number of queued WebRTC sink frames on the receive path. Omit this
-    /// field to use the default bounded queue size of 1 frame. Set it to 0 to
-    /// request unbounded buffering.
-    ///
-    /// If your application consumes both audio and video, keep the queue sizing
-    /// strategy coordinated across both streams. Using a much larger queue, or
-    /// unbounded buffering, for only one of them can increase end-to-end latency
-    /// for that stream and cause audio/video drift.
-    /// </summary>
+    /**
+     * <summary>
+     *  Maximum number of queued WebRTC sink frames on the receive path. Omit this
+     *  field to use the default bounded queue size of 1 frame. Set it to 0 to
+     *  request unbounded buffering.
+     * 
+     *  If your application consumes both audio and video, keep the queue sizing
+     *  strategy coordinated across both streams. Using a much larger queue, or
+     *  unbounded buffering, for only one of them can increase end-to-end latency
+     *  for that stream and cause audio/video drift.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QueueSizeFrames {
@@ -851,9 +861,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Request a video stream from a participant
-  /// </summary>
+  /**
+   * <summary>
+   *  Request a video stream from a participant
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class VideoStreamFromParticipantRequest : pb::IMessage<VideoStreamFromParticipantRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1046,16 +1058,18 @@ namespace LiveKit.Proto {
     private readonly static uint QueueSizeFramesDefaultValue = 0;
 
     private uint queueSizeFrames_;
-    /// <summary>
-    /// Maximum number of queued WebRTC sink frames on the receive path. Omit this
-    /// field to use the default bounded queue size of 1 frame. Set it to 0 to
-    /// request unbounded buffering.
-    ///
-    /// If your application consumes both audio and video, keep the queue sizing
-    /// strategy coordinated across both streams. Using a much larger queue, or
-    /// unbounded buffering, for only one of them can increase end-to-end latency
-    /// for that stream and cause audio/video drift.
-    /// </summary>
+    /**
+     * <summary>
+     *  Maximum number of queued WebRTC sink frames on the receive path. Omit this
+     *  field to use the default bounded queue size of 1 frame. Set it to 0 to
+     *  request unbounded buffering.
+     * 
+     *  If your application consumes both audio and video, keep the queue sizing
+     *  strategy coordinated across both streams. Using a much larger queue, or
+     *  unbounded buffering, for only one of them can increase end-to-end latency
+     *  for that stream and cause audio/video drift.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QueueSizeFrames {
@@ -1546,10 +1560,12 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Create a new VideoSource
-  /// VideoSource is used to send video frame to a track
-  /// </summary>
+  /**
+   * <summary>
+   *  Create a new VideoSource
+   *  VideoSource is used to send video frame to a track
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class NewVideoSourceRequest : pb::IMessage<NewVideoSourceRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1629,10 +1645,12 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "resolution" field.</summary>
     public const int ResolutionFieldNumber = 2;
     private global::LiveKit.Proto.VideoSourceResolution resolution_;
-    /// <summary>
-    /// Used to determine which encodings to use + simulcast layers
-    /// Most of the time it corresponds to the source resolution
-    /// </summary>
+    /**
+     * <summary>
+     *  Used to determine which encodings to use + simulcast layers
+     *  Most of the time it corresponds to the source resolution
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.VideoSourceResolution Resolution {
@@ -2074,9 +2092,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Push a frame to a VideoSource
-  /// </summary>
+  /**
+   * <summary>
+   *  Push a frame to a VideoSource
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class CaptureVideoFrameRequest : pb::IMessage<CaptureVideoFrameRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2172,9 +2192,11 @@ namespace LiveKit.Proto {
     private readonly static long TimestampUsDefaultValue = 0L;
 
     private long timestampUs_;
-    /// <summary>
-    /// In microseconds
-    /// </summary>
+    /**
+     * <summary>
+     *  In microseconds
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long TimestampUs {
@@ -2652,12 +2674,14 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Foreign-memory buffer containing one encoded video access unit.
-  /// The payload pointer only needs to remain valid for the duration of the
-  /// synchronous FFI request; the native implementation copies it before
-  /// returning.
-  /// </summary>
+  /**
+   * <summary>
+   *  Foreign-memory buffer containing one encoded video access unit.
+   *  The payload pointer only needs to remain valid for the duration of the
+   *  synchronous FFI request; the native implementation copies it before
+   *  returning.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class EncodedVideoBufferInfo : pb::IMessage<EncodedVideoBufferInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2925,9 +2949,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Push one complete pre-encoded access unit to an encoded VideoSource.
-  /// </summary>
+  /**
+   * <summary>
+   *  Push one complete pre-encoded access unit to an encoded VideoSource.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class CaptureEncodedVideoFrameRequest : pb::IMessage<CaptureEncodedVideoFrameRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3710,10 +3736,12 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Consumes feedback accumulated by the pre-encoded passthrough encoder since
-  /// the previous call.
-  /// </summary>
+  /**
+   * <summary>
+   *  Consumes feedback accumulated by the pre-encoded passthrough encoder since
+   *  the previous call.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class TakeEncodedVideoSourceFeedbackRequest : pb::IMessage<TakeEncodedVideoSourceFeedbackRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -5549,9 +5577,11 @@ namespace LiveKit.Proto {
     private readonly static uint StrideDefaultValue = 0;
 
     private uint stride_;
-    /// <summary>
-    /// only for packed formats
-    /// </summary>
+    /**
+     * <summary>
+     *  only for packed formats
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Stride {
@@ -7617,9 +7647,11 @@ namespace LiveKit.Proto {
     private readonly static long TimestampUsDefaultValue = 0L;
 
     private long timestampUs_;
-    /// <summary>
-    /// In microseconds
-    /// </summary>
+    /**
+     * <summary>
+     *  In microseconds
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long TimestampUs {

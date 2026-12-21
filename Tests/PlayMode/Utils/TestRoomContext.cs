@@ -44,6 +44,7 @@ namespace LiveKit.PlayModeTests.Utils
             public string ServerUrl;
             public bool Dynacast;
             public E2EEOptions E2EE;
+            public bool FlexFec;
 
             public static ConnectionOptions Default => new ConnectionOptions
             {
@@ -53,6 +54,7 @@ namespace LiveKit.PlayModeTests.Utils
                 CanPublishData = true,
                 CanSubscribe = true,
                 Dynacast = true,
+                FlexFec = true,
             };
         }
 
@@ -71,7 +73,7 @@ namespace LiveKit.PlayModeTests.Utils
             var room = Rooms[index];
             ConnectionError = null;
             var token = CreateToken(options);
-            var roomOptions = new RoomOptions { Dynacast = options.Dynacast, E2EE = options.E2EE };
+            var roomOptions = new RoomOptions { Dynacast = options.Dynacast, E2EE = options.E2EE, FlexFec = options.FlexFec };
             var connect = room.Connect(options.ServerUrl ?? _serverUrl, token, roomOptions);
             yield return connect;
 

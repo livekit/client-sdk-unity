@@ -580,9 +580,11 @@ namespace LiveKit.Proto {
     private readonly static pb::ByteString SharedKeyDefaultValue = pb::ByteString.Empty;
 
     private pb::ByteString sharedKey_;
-    /// <summary>
-    /// Only specify if you want to use a shared_key
-    /// </summary>
+    /**
+     * <summary>
+     *  Only specify if you want to use a shared_key
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString SharedKey {
@@ -662,9 +664,11 @@ namespace LiveKit.Proto {
     private readonly static int FailureToleranceDefaultValue = 0;
 
     private int failureTolerance_;
-    /// <summary>
-    /// -1 = no tolerance
-    /// </summary>
+    /**
+     * <summary>
+     *  -1 = no tolerance
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int FailureTolerance {

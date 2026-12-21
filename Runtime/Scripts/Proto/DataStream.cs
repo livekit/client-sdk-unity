@@ -243,9 +243,11 @@ namespace LiveKit.Proto {
 
   }
   #region Messages
-  /// <summary>
-  /// A reader for an incoming stream.
-  /// </summary>
+  /**
+   * <summary>
+   *  A reader for an incoming stream.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class OwnedTextStreamReader : pb::IMessage<OwnedTextStreamReader>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -499,9 +501,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Reads an incoming text stream incrementally.
-  /// </summary>
+  /**
+   * <summary>
+   *  Reads an incoming text stream incrementally.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class TextStreamReaderReadIncrementalRequest : pb::IMessage<TextStreamReaderReadIncrementalRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -878,9 +882,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Reads an incoming text stream in its entirety.
-  /// </summary>
+  /**
+   * <summary>
+   *  Reads an incoming text stream in its entirety.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class TextStreamReaderReadAllRequest : pb::IMessage<TextStreamReaderReadAllRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2335,9 +2341,11 @@ namespace LiveKit.Proto {
     private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 18);
     private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Final stream attributes, including any delivered in the stream trailer.
-    /// </summary>
+    /**
+     * <summary>
+     *  Final stream attributes, including any delivered in the stream trailer.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Attributes {
@@ -2508,9 +2516,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// A reader for an incoming stream.
-  /// </summary>
+  /**
+   * <summary>
+   *  A reader for an incoming stream.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class OwnedByteStreamReader : pb::IMessage<OwnedByteStreamReader>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2764,9 +2774,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Reads an incoming byte stream incrementally.
-  /// </summary>
+  /**
+   * <summary>
+   *  Reads an incoming byte stream incrementally.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ByteStreamReaderReadIncrementalRequest : pb::IMessage<ByteStreamReaderReadIncrementalRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3143,9 +3155,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Reads an incoming byte stream in its entirety.
-  /// </summary>
+  /**
+   * <summary>
+   *  Reads an incoming byte stream in its entirety.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ByteStreamReaderReadAllRequest : pb::IMessage<ByteStreamReaderReadAllRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3977,9 +3991,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Writes data from an incoming stream to a file as it arrives.
-  /// </summary>
+  /**
+   * <summary>
+   *  Writes data from an incoming stream to a file as it arrives.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ByteStreamReaderWriteToFileRequest : pb::IMessage<ByteStreamReaderWriteToFileRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4089,10 +4105,12 @@ namespace LiveKit.Proto {
     private readonly static string DirectoryDefaultValue = "";
 
     private string directory_;
-    /// <summary>
-    /// Directory to write the file in (must be writable by the current process).
-    /// If not provided, the file will be written to the system's temp directory.
-    /// </summary>
+    /**
+     * <summary>
+     *  Directory to write the file in (must be writable by the current process).
+     *  If not provided, the file will be written to the system's temp directory.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Directory {
@@ -4119,11 +4137,13 @@ namespace LiveKit.Proto {
     private readonly static string NameOverrideDefaultValue = "";
 
     private string nameOverride_;
-    /// <summary>
-    /// Name to use for the written file.
-    /// If not provided, the file's name and extension will be inferred from
-    /// the stream's info.
-    /// </summary>
+    /**
+     * <summary>
+     *  Name to use for the written file.
+     *  If not provided, the file's name and extension will be inferred from
+     *  the stream's info.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string NameOverride {
@@ -4658,9 +4678,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "file_path" field.</summary>
     public const int FilePathFieldNumber = 2;
-    /// <summary>
-    /// Path the file was written to.
-    /// </summary>
+    /**
+     * <summary>
+     *  Path the file was written to.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string FilePath {
@@ -5548,9 +5570,11 @@ namespace LiveKit.Proto {
     private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 18);
     private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Final stream attributes, including any delivered in the stream trailer.
-    /// </summary>
+    /**
+     * <summary>
+     *  Final stream attributes, including any delivered in the stream trailer.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Attributes {
@@ -5721,9 +5745,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Sends the contents of a file over a data stream.
-  /// </summary>
+  /**
+   * <summary>
+   *  Sends the contents of a file over a data stream.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class StreamSendFileRequest : pb::IMessage<StreamSendFileRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -5818,9 +5844,11 @@ namespace LiveKit.Proto {
     private readonly static string FilePathDefaultValue = "";
 
     private string filePath_;
-    /// <summary>
-    /// Path of the file to send (must be readable by the current process).
-    /// </summary>
+    /**
+     * <summary>
+     *  Path of the file to send (must be readable by the current process).
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string FilePath {
@@ -6654,9 +6682,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Sends bytes over a data stream.
-  /// </summary>
+  /**
+   * <summary>
+   *  Sends bytes over a data stream.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class StreamSendBytesRequest : pb::IMessage<StreamSendBytesRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -6751,9 +6781,11 @@ namespace LiveKit.Proto {
     private readonly static pb::ByteString BytesDefaultValue = pb::ByteString.Empty;
 
     private pb::ByteString bytes_;
-    /// <summary>
-    /// Bytes to send.
-    /// </summary>
+    /**
+     * <summary>
+     *  Bytes to send.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString Bytes {
@@ -7587,9 +7619,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Sends text over a data stream.
-  /// </summary>
+  /**
+   * <summary>
+   *  Sends text over a data stream.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class StreamSendTextRequest : pb::IMessage<StreamSendTextRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -7684,9 +7718,11 @@ namespace LiveKit.Proto {
     private readonly static string TextDefaultValue = "";
 
     private string text_;
-    /// <summary>
-    /// Text to send.
-    /// </summary>
+    /**
+     * <summary>
+     *  Text to send.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Text {
@@ -8773,10 +8809,12 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Opens an outgoing stream.
-  /// Call must be balanced with a StreamCloseRequest.
-  /// </summary>
+  /**
+   * <summary>
+   *  Opens an outgoing stream.
+   *  Call must be balanced with a StreamCloseRequest.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ByteStreamOpenRequest : pb::IMessage<ByteStreamOpenRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -8856,9 +8894,11 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "options" field.</summary>
     public const int OptionsFieldNumber = 2;
     private global::LiveKit.Proto.StreamByteOptions options_;
-    /// <summary>
-    /// Options to use for opening the stream.
-    /// </summary>
+    /**
+     * <summary>
+     *  Options to use for opening the stream.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.StreamByteOptions Options {
@@ -9656,9 +9696,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Writes data to a stream writer.
-  /// </summary>
+  /**
+   * <summary>
+   *  Writes data to a stream writer.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ByteStreamWriterWriteRequest : pb::IMessage<ByteStreamWriterWriteRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -10453,9 +10495,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Closes a stream writer.
-  /// </summary>
+  /**
+   * <summary>
+   *  Closes a stream writer.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ByteStreamWriterCloseRequest : pb::IMessage<ByteStreamWriterCloseRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -10591,9 +10635,11 @@ namespace LiveKit.Proto {
     private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 34);
     private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Attributes to attach to the stream trailer.
-    /// </summary>
+    /**
+     * <summary>
+     *  Attributes to attach to the stream trailer.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Attributes {
@@ -11532,10 +11578,12 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Opens an outgoing text stream.
-  /// Call must be balanced with a TextStreamCloseRequest.
-  /// </summary>
+  /**
+   * <summary>
+   *  Opens an outgoing text stream.
+   *  Call must be balanced with a TextStreamCloseRequest.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class TextStreamOpenRequest : pb::IMessage<TextStreamOpenRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -11615,9 +11663,11 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "options" field.</summary>
     public const int OptionsFieldNumber = 2;
     private global::LiveKit.Proto.StreamTextOptions options_;
-    /// <summary>
-    /// Options to use for opening the stream.
-    /// </summary>
+    /**
+     * <summary>
+     *  Options to use for opening the stream.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.StreamTextOptions Options {
@@ -12415,9 +12465,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Writes text to a text stream writer.
-  /// </summary>
+  /**
+   * <summary>
+   *  Writes text to a text stream writer.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class TextStreamWriterWriteRequest : pb::IMessage<TextStreamWriterWriteRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -13212,9 +13264,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Closes a text stream writer.
-  /// </summary>
+  /**
+   * <summary>
+   *  Closes a text stream writer.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class TextStreamWriterCloseRequest : pb::IMessage<TextStreamWriterCloseRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -13350,9 +13404,11 @@ namespace LiveKit.Proto {
     private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 34);
     private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// Attributes to attach to the stream trailer.
-    /// </summary>
+    /**
+     * <summary>
+     *  Attributes to attach to the stream trailer.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Attributes {
@@ -14101,9 +14157,11 @@ namespace LiveKit.Proto {
     private readonly static string StreamIdDefaultValue = "";
 
     private string streamId_;
-    /// <summary>
-    /// unique identifier for this data stream
-    /// </summary>
+    /**
+     * <summary>
+     *  unique identifier for this data stream
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string StreamId {
@@ -14130,9 +14188,11 @@ namespace LiveKit.Proto {
     private readonly static long TimestampDefaultValue = 0L;
 
     private long timestamp_;
-    /// <summary>
-    /// using int64 for Unix timestamp
-    /// </summary>
+    /**
+     * <summary>
+     *  using int64 for Unix timestamp
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long Timestamp {
@@ -14212,9 +14272,11 @@ namespace LiveKit.Proto {
     private readonly static ulong TotalLengthDefaultValue = 0UL;
 
     private ulong totalLength_;
-    /// <summary>
-    /// only populated for finite streams, if it's a stream of unknown size this stays empty
-    /// </summary>
+    /**
+     * <summary>
+     *  only populated for finite streams, if it's a stream of unknown size this stays empty
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TotalLength {
@@ -14242,9 +14304,11 @@ namespace LiveKit.Proto {
     private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 50);
     private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// user defined attributes map that can carry additional info
-    /// </summary>
+    /**
+     * <summary>
+     *  user defined attributes map that can carry additional info
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Attributes {
@@ -14283,9 +14347,11 @@ namespace LiveKit.Proto {
     private readonly static int VersionDefaultValue = 0;
 
     private int version_;
-    /// <summary>
-    /// Optional: Version for updates/edits
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional: Version for updates/edits
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int Version {
@@ -14313,9 +14379,11 @@ namespace LiveKit.Proto {
     private readonly static string ReplyToStreamIdDefaultValue = "";
 
     private string replyToStreamId_;
-    /// <summary>
-    /// Optional: Reply to specific message
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional: Reply to specific message
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ReplyToStreamId {
@@ -14342,9 +14410,11 @@ namespace LiveKit.Proto {
     private static readonly pb::FieldCodec<string> _repeated_attachedStreamIds_codec
         = pb::FieldCodec.ForString(82);
     private readonly pbc::RepeatedField<string> attachedStreamIds_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// file attachments for text streams
-    /// </summary>
+    /**
+     * <summary>
+     *  file attachments for text streams
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> AttachedStreamIds {
@@ -14356,9 +14426,11 @@ namespace LiveKit.Proto {
     private readonly static bool GeneratedDefaultValue = false;
 
     private bool generated_;
-    /// <summary>
-    /// true if the text has been generated by an agent from a participant's audio transcription
-    /// </summary>
+    /**
+     * <summary>
+     *  true if the text has been generated by an agent from a participant's audio transcription
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Generated {
@@ -14867,9 +14939,11 @@ namespace LiveKit.Proto {
     private readonly static string StreamIdDefaultValue = "";
 
     private string streamId_;
-    /// <summary>
-    /// unique identifier for this data stream
-    /// </summary>
+    /**
+     * <summary>
+     *  unique identifier for this data stream
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string StreamId {
@@ -14896,9 +14970,11 @@ namespace LiveKit.Proto {
     private readonly static long TimestampDefaultValue = 0L;
 
     private long timestamp_;
-    /// <summary>
-    /// using int64 for Unix timestamp
-    /// </summary>
+    /**
+     * <summary>
+     *  using int64 for Unix timestamp
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long Timestamp {
@@ -14978,9 +15054,11 @@ namespace LiveKit.Proto {
     private readonly static ulong TotalLengthDefaultValue = 0UL;
 
     private ulong totalLength_;
-    /// <summary>
-    /// only populated for finite streams, if it's a stream of unknown size this stays empty
-    /// </summary>
+    /**
+     * <summary>
+     *  only populated for finite streams, if it's a stream of unknown size this stays empty
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TotalLength {
@@ -15008,9 +15086,11 @@ namespace LiveKit.Proto {
     private static readonly pbc::MapField<string, string>.Codec _map_attributes_codec
         = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 50);
     private readonly pbc::MapField<string, string> attributes_ = new pbc::MapField<string, string>();
-    /// <summary>
-    /// user defined attributes map that can carry additional info
-    /// </summary>
+    /**
+     * <summary>
+     *  user defined attributes map that can carry additional info
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, string> Attributes {
@@ -15650,9 +15730,11 @@ namespace LiveKit.Proto {
     private readonly static string SenderIdentityDefaultValue = "";
 
     private string senderIdentity_;
-    /// <summary>
-    /// Identity the stream's packets are attributed to; requires permission to impersonate.
-    /// </summary>
+    /**
+     * <summary>
+     *  Identity the stream's packets are attributed to; requires permission to impersonate.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SenderIdentity {
@@ -16265,9 +16347,11 @@ namespace LiveKit.Proto {
     private readonly static string SenderIdentityDefaultValue = "";
 
     private string senderIdentity_;
-    /// <summary>
-    /// Identity the stream's packets are attributed to; requires permission to impersonate.
-    /// </summary>
+    /**
+     * <summary>
+     *  Identity the stream's packets are attributed to; requires permission to impersonate.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SenderIdentity {
@@ -16602,9 +16686,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Error pertaining to a stream.
-  /// </summary>
+  /**
+   * <summary>
+   *  Error pertaining to a stream.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class StreamError : pb::IMessage<StreamError>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -16655,9 +16741,11 @@ namespace LiveKit.Proto {
     private readonly static string DescriptionDefaultValue = "";
 
     private string description_;
-    /// <summary>
-    /// TODO(ladvoc): make this an enum.
-    /// </summary>
+    /**
+     * <summary>
+     *  TODO(ladvoc): make this an enum.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Description {

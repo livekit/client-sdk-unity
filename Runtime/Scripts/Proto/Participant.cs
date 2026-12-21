@@ -109,57 +109,83 @@ namespace LiveKit.Proto {
 
   public enum DisconnectReason {
     [pbr::OriginalName("UNKNOWN_REASON")] UnknownReason = 0,
-    /// <summary>
-    /// the client initiated the disconnect
-    /// </summary>
+    /**
+     * <summary>
+     *  the client initiated the disconnect
+     * </summary>
+     */
     [pbr::OriginalName("CLIENT_INITIATED")] ClientInitiated = 1,
-    /// <summary>
-    /// another participant with the same identity has joined the room
-    /// </summary>
+    /**
+     * <summary>
+     *  another participant with the same identity has joined the room
+     * </summary>
+     */
     [pbr::OriginalName("DUPLICATE_IDENTITY")] DuplicateIdentity = 2,
-    /// <summary>
-    /// the server instance is shutting down
-    /// </summary>
+    /**
+     * <summary>
+     *  the server instance is shutting down
+     * </summary>
+     */
     [pbr::OriginalName("SERVER_SHUTDOWN")] ServerShutdown = 3,
-    /// <summary>
-    /// RoomService.RemoveParticipant was called
-    /// </summary>
+    /**
+     * <summary>
+     *  RoomService.RemoveParticipant was called
+     * </summary>
+     */
     [pbr::OriginalName("PARTICIPANT_REMOVED")] ParticipantRemoved = 4,
-    /// <summary>
-    /// RoomService.DeleteRoom was called
-    /// </summary>
+    /**
+     * <summary>
+     *  RoomService.DeleteRoom was called
+     * </summary>
+     */
     [pbr::OriginalName("ROOM_DELETED")] RoomDeleted = 5,
-    /// <summary>
-    /// the client is attempting to resume a session, but server is not aware of it
-    /// </summary>
+    /**
+     * <summary>
+     *  the client is attempting to resume a session, but server is not aware of it
+     * </summary>
+     */
     [pbr::OriginalName("STATE_MISMATCH")] StateMismatch = 6,
-    /// <summary>
-    /// client was unable to connect fully
-    /// </summary>
+    /**
+     * <summary>
+     *  client was unable to connect fully
+     * </summary>
+     */
     [pbr::OriginalName("JOIN_FAILURE")] JoinFailure = 7,
-    /// <summary>
-    /// Cloud-only, the server requested Participant to migrate the connection elsewhere
-    /// </summary>
+    /**
+     * <summary>
+     *  Cloud-only, the server requested Participant to migrate the connection elsewhere
+     * </summary>
+     */
     [pbr::OriginalName("MIGRATION")] Migration = 8,
-    /// <summary>
-    /// the signal websocket was closed unexpectedly
-    /// </summary>
+    /**
+     * <summary>
+     *  the signal websocket was closed unexpectedly
+     * </summary>
+     */
     [pbr::OriginalName("SIGNAL_CLOSE")] SignalClose = 9,
-    /// <summary>
-    /// the room was closed, due to all Standard and Ingress participants having left
-    /// </summary>
+    /**
+     * <summary>
+     *  the room was closed, due to all Standard and Ingress participants having left
+     * </summary>
+     */
     [pbr::OriginalName("ROOM_CLOSED")] RoomClosed = 10,
-    /// <summary>
-    /// SIP callee did not respond in time
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP callee did not respond in time
+     * </summary>
+     */
     [pbr::OriginalName("USER_UNAVAILABLE")] UserUnavailable = 11,
-    /// <summary>
-    /// SIP callee rejected the call (busy)
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP callee rejected the call (busy)
+     * </summary>
+     */
     [pbr::OriginalName("USER_REJECTED")] UserRejected = 12,
-    /// <summary>
-    /// SIP protocol failure or unexpected response
-    /// </summary>
+    /**
+     * <summary>
+     *  SIP protocol failure or unexpected response
+     * </summary>
+     */
     [pbr::OriginalName("SIP_TRUNK_FAILURE")] SipTrunkFailure = 13,
     [pbr::OriginalName("CONNECTION_TIMEOUT")] ConnectionTimeout = 14,
     [pbr::OriginalName("MEDIA_FAILURE")] MediaFailure = 15,
@@ -428,9 +454,11 @@ namespace LiveKit.Proto {
     private readonly static long JoinedAtDefaultValue = 0L;
 
     private long joinedAt_;
-    /// <summary>
-    /// ms timestamp of when the participant joined the room, maps to joined_at_ms in livekit_models
-    /// </summary>
+    /**
+     * <summary>
+     *  ms timestamp of when the participant joined the room, maps to joined_at_ms in livekit_models
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public long JoinedAt {
@@ -1152,9 +1180,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// copied from livekit-protocol/protocol/protobufs/livekit_models.proto and removed deprecated fields
-  /// </summary>
+  /**
+   * <summary>
+   *  copied from livekit-protocol/protocol/protobufs/livekit_models.proto and removed deprecated fields
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ParticipantPermission : pb::IMessage<ParticipantPermission>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1214,9 +1244,11 @@ namespace LiveKit.Proto {
     private readonly static bool CanSubscribeDefaultValue = false;
 
     private bool canSubscribe_;
-    /// <summary>
-    /// allow participant to subscribe to other tracks in the room
-    /// </summary>
+    /**
+     * <summary>
+     *  allow participant to subscribe to other tracks in the room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CanSubscribe {
@@ -1244,9 +1276,11 @@ namespace LiveKit.Proto {
     private readonly static bool CanPublishDefaultValue = false;
 
     private bool canPublish_;
-    /// <summary>
-    /// allow participant to publish new tracks to room
-    /// </summary>
+    /**
+     * <summary>
+     *  allow participant to publish new tracks to room
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CanPublish {
@@ -1274,9 +1308,11 @@ namespace LiveKit.Proto {
     private readonly static bool CanPublishDataDefaultValue = false;
 
     private bool canPublishData_;
-    /// <summary>
-    /// allow participant to publish data
-    /// </summary>
+    /**
+     * <summary>
+     *  allow participant to publish data
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CanPublishData {
@@ -1304,9 +1340,11 @@ namespace LiveKit.Proto {
     private static readonly pb::FieldCodec<global::LiveKit.Proto.TrackSource> _repeated_canPublishSources_codec
         = pb::FieldCodec.ForEnum(72, x => (int) x, x => (global::LiveKit.Proto.TrackSource) x);
     private readonly pbc::RepeatedField<global::LiveKit.Proto.TrackSource> canPublishSources_ = new pbc::RepeatedField<global::LiveKit.Proto.TrackSource>();
-    /// <summary>
-    /// sources that are allowed to be published
-    /// </summary>
+    /**
+     * <summary>
+     *  sources that are allowed to be published
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::LiveKit.Proto.TrackSource> CanPublishSources {
@@ -1318,9 +1356,11 @@ namespace LiveKit.Proto {
     private readonly static bool HiddenDefaultValue = false;
 
     private bool hidden_;
-    /// <summary>
-    /// indicates that it's hidden to others
-    /// </summary>
+    /**
+     * <summary>
+     *  indicates that it's hidden to others
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Hidden {
@@ -1348,9 +1388,11 @@ namespace LiveKit.Proto {
     private readonly static bool CanUpdateMetadataDefaultValue = false;
 
     private bool canUpdateMetadata_;
-    /// <summary>
-    /// indicates that participant can update own metadata and attributes
-    /// </summary>
+    /**
+     * <summary>
+     *  indicates that participant can update own metadata and attributes
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CanUpdateMetadata {
@@ -1378,9 +1420,11 @@ namespace LiveKit.Proto {
     private readonly static bool CanSubscribeMetricsDefaultValue = false;
 
     private bool canSubscribeMetrics_;
-    /// <summary>
-    /// if a participant can subscribe to metrics
-    /// </summary>
+    /**
+     * <summary>
+     *  if a participant can subscribe to metrics
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CanSubscribeMetrics {
@@ -1408,9 +1452,11 @@ namespace LiveKit.Proto {
     private readonly static bool CanManageAgentSessionDefaultValue = false;
 
     private bool canManageAgentSession_;
-    /// <summary>
-    /// if a participant can manage an agent session via RemoteSession (control and access state)
-    /// </summary>
+    /**
+     * <summary>
+     *  if a participant can manage an agent session via RemoteSession (control and access state)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool CanManageAgentSession {

@@ -36,17 +36,19 @@ namespace LiveKit.Proto {
 
   }
   #region Messages
-  /// <summary>
-  /// # Safety
-  /// The foreign language is responsable for disposing handles
-  /// Forgetting to dispose the handle may lead to memory leaks
-  /// 
-  /// Dropping a handle doesn't necessarily mean that the object is destroyed if it is still used
-  /// on the FfiServer (Atomic reference counting)
-  /// 
-  /// When refering to a handle without owning it, we just use a uint32 without this message. 
-  /// (the variable name is suffixed with "_handle")
-  /// </summary>
+  /**
+   * <summary>
+   *  # Safety
+   *  The foreign language is responsable for disposing handles
+   *  Forgetting to dispose the handle may lead to memory leaks
+   *  
+   *  Dropping a handle doesn't necessarily mean that the object is destroyed if it is still used
+   *  on the FfiServer (Atomic reference counting)
+   *  
+   *  When refering to a handle without owning it, we just use a uint32 without this message. 
+   *  (the variable name is suffixed with "_handle")
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class FfiOwnedHandle : pb::IMessage<FfiOwnedHandle>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE

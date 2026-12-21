@@ -107,80 +107,110 @@ namespace LiveKit.Proto {
 
   }
   #region Enums
-  /// <summary>
-  /// Bitrate unit expected by a GStreamer encoder property.
-  /// </summary>
+  /**
+   * <summary>
+   *  Bitrate unit expected by a GStreamer encoder property.
+   * </summary>
+   */
   public enum GstreamerBitrateUnit {
     [pbr::OriginalName("GSTREAMER_BITRATE_UNIT_BPS")] Bps = 0,
     [pbr::OriginalName("GSTREAMER_BITRATE_UNIT_KBPS")] Kbps = 1,
   }
 
-  /// <summary>
-  /// Test patterns built into livekit-capture.
-  /// </summary>
+  /**
+   * <summary>
+   *  Test patterns built into livekit-capture.
+   * </summary>
+   */
   public enum Pattern {
-    /// <summary>
-    /// Animated color gradient.
-    /// </summary>
+    /**
+     * <summary>
+     *  Animated color gradient.
+     * </summary>
+     */
     [pbr::OriginalName("PATTERN_GRADIENT")] Gradient = 0,
-    /// <summary>
-    /// Bouncing LiveKit logo.
-    /// </summary>
+    /**
+     * <summary>
+     *  Bouncing LiveKit logo.
+     * </summary>
+     */
     [pbr::OriginalName("PATTERN_LOGO")] Logo = 1,
   }
 
-  /// <summary>
-  /// Kind of media a capture source produces.
-  /// </summary>
+  /**
+   * <summary>
+   *  Kind of media a capture source produces.
+   * </summary>
+   */
   public enum CaptureSourceKind {
-    /// <summary>
-    /// Pixel frames, published through the WebRTC encoder.
-    /// </summary>
+    /**
+     * <summary>
+     *  Pixel frames, published through the WebRTC encoder.
+     * </summary>
+     */
     [pbr::OriginalName("CAPTURE_SOURCE_PIXEL")] CaptureSourcePixel = 0,
-    /// <summary>
-    /// Pre-encoded access units, published as passthrough.
-    /// </summary>
+    /**
+     * <summary>
+     *  Pre-encoded access units, published as passthrough.
+     * </summary>
+     */
     [pbr::OriginalName("CAPTURE_SOURCE_ENCODED")] CaptureSourceEncoded = 1,
   }
 
-  /// <summary>
-  /// Why a capture ended without error.
-  /// </summary>
+  /**
+   * <summary>
+   *  Why a capture ended without error.
+   * </summary>
+   */
   public enum CaptureExit {
-    /// <summary>
-    /// Stopped by StopCaptureRequest (or handle disposal).
-    /// </summary>
+    /**
+     * <summary>
+     *  Stopped by StopCaptureRequest (or handle disposal).
+     * </summary>
+     */
     [pbr::OriginalName("CAPTURE_EXIT_STOPPED")] Stopped = 0,
-    /// <summary>
-    /// The producer reached the end of its stream.
-    /// </summary>
+    /**
+     * <summary>
+     *  The producer reached the end of its stream.
+     * </summary>
+     */
     [pbr::OriginalName("CAPTURE_EXIT_END_OF_STREAM")] EndOfStream = 1,
   }
 
-  /// <summary>
-  /// Why a capture ended with an error.
-  /// </summary>
+  /**
+   * <summary>
+   *  Why a capture ended with an error.
+   * </summary>
+   */
   public enum CaptureErrorKind {
-    /// <summary>
-    /// The capture source failed or violated its contract.
-    /// </summary>
+    /**
+     * <summary>
+     *  The capture source failed or violated its contract.
+     * </summary>
+     */
     [pbr::OriginalName("CAPTURE_ERROR_KIND_SOURCE")] Source = 0,
-    /// <summary>
-    /// The RTC video source rejected a frame.
-    /// </summary>
+    /**
+     * <summary>
+     *  The RTC video source rejected a frame.
+     * </summary>
+     */
     [pbr::OriginalName("CAPTURE_ERROR_KIND_RTC")] Rtc = 1,
-    /// <summary>
-    /// The pump thread panicked.
-    /// </summary>
+    /**
+     * <summary>
+     *  The pump thread panicked.
+     * </summary>
+     */
     [pbr::OriginalName("CAPTURE_ERROR_KIND_PANICKED")] Panicked = 2,
   }
 
   #endregion
 
   #region Messages
-  /// <summary>
-  /// Binding from WebRTC rate-control targets to a GStreamer encoder property.
-  /// </summary>
+  /**
+   * <summary>
+   *  Binding from WebRTC rate-control targets to a GStreamer encoder property.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class GstreamerRateControl : pb::IMessage<GstreamerRateControl>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -235,9 +265,11 @@ namespace LiveKit.Proto {
     private readonly static string ElementDefaultValue = "";
 
     private string element_;
-    /// <summary>
-    /// Name of the encoder element in the pipeline (e.g. `lk_encoder`).
-    /// </summary>
+    /**
+     * <summary>
+     *  Name of the encoder element in the pipeline (e.g. `lk_encoder`).
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Element {
@@ -264,10 +296,12 @@ namespace LiveKit.Proto {
     private readonly static string PropertyDefaultValue = "";
 
     private string property_;
-    /// <summary>
-    /// Bitrate property to set on the element (e.g. `bitrate` for x264enc,
-    /// `target-bitrate` for vp8enc/vp9enc).
-    /// </summary>
+    /**
+     * <summary>
+     *  Bitrate property to set on the element (e.g. `bitrate` for x264enc,
+     *  `target-bitrate` for vp8enc/vp9enc).
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Property {
@@ -294,9 +328,11 @@ namespace LiveKit.Proto {
     private readonly static global::LiveKit.Proto.GstreamerBitrateUnit UnitDefaultValue = global::LiveKit.Proto.GstreamerBitrateUnit.Bps;
 
     private global::LiveKit.Proto.GstreamerBitrateUnit unit_;
-    /// <summary>
-    /// Unit the property expects.
-    /// </summary>
+    /**
+     * <summary>
+     *  Unit the property expects.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.GstreamerBitrateUnit Unit {
@@ -508,9 +544,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Encoded ingest from a GStreamer pipeline.
-  /// </summary>
+  /**
+   * <summary>
+   *  Encoded ingest from a GStreamer pipeline.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class GstreamerVideoSourceConfig : pb::IMessage<GstreamerVideoSourceConfig>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -566,11 +604,13 @@ namespace LiveKit.Proto {
     private readonly static string PipelineDefaultValue = "";
 
     private string pipeline_;
-    /// <summary>
-    /// GStreamer launch description for the encoded producer pipeline.
-    /// Must contain `appsink name=lk_appsink`, or leave exactly one encoded
-    /// video source pad unlinked for the source to attach one to.
-    /// </summary>
+    /**
+     * <summary>
+     *  GStreamer launch description for the encoded producer pipeline.
+     *  Must contain `appsink name=lk_appsink`, or leave exactly one encoded
+     *  video source pad unlinked for the source to attach one to.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Pipeline {
@@ -597,10 +637,12 @@ namespace LiveKit.Proto {
     private readonly static global::LiveKit.Proto.VideoCodec CodecDefaultValue = global::LiveKit.Proto.VideoCodec.Vp8;
 
     private global::LiveKit.Proto.VideoCodec codec_;
-    /// <summary>
-    /// Codec expected from the pipeline; inferred from pipeline caps when
-    /// omitted.
-    /// </summary>
+    /**
+     * <summary>
+     *  Codec expected from the pipeline; inferred from pipeline caps when
+     *  omitted.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.VideoCodec Codec {
@@ -626,11 +668,13 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "resolution" field.</summary>
     public const int ResolutionFieldNumber = 3;
     private global::LiveKit.Proto.VideoSourceResolution resolution_;
-    /// <summary>
-    /// Encoded frame resolution. When omitted, it is discovered from the
-    /// pipeline's negotiated caps; when set, the pipeline output is verified
-    /// against it.
-    /// </summary>
+    /**
+     * <summary>
+     *  Encoded frame resolution. When omitted, it is discovered from the
+     *  pipeline's negotiated caps; when set, the pipeline output is verified
+     *  against it.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.VideoSourceResolution Resolution {
@@ -643,10 +687,12 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "rate_control" field.</summary>
     public const int RateControlFieldNumber = 4;
     private global::LiveKit.Proto.GstreamerRateControl rateControl_;
-    /// <summary>
-    /// Forwards WebRTC rate-control targets to an encoder element's bitrate
-    /// property. Without this, the pipeline encodes at a fixed bitrate.
-    /// </summary>
+    /**
+     * <summary>
+     *  Forwards WebRTC rate-control targets to an encoder element's bitrate
+     *  property. Without this, the pipeline encodes at a fixed bitrate.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.GstreamerRateControl RateControl {
@@ -887,9 +933,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Test pattern rendered on the GPU.
-  /// </summary>
+  /**
+   * <summary>
+   *  Test pattern rendered on the GPU.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PatternVideoSourceConfig : pb::IMessage<PatternVideoSourceConfig>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -942,9 +990,11 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "resolution" field.</summary>
     public const int ResolutionFieldNumber = 1;
     private global::LiveKit.Proto.VideoSourceResolution resolution_;
-    /// <summary>
-    /// Output resolution.
-    /// </summary>
+    /**
+     * <summary>
+     *  Output resolution.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.VideoSourceResolution Resolution {
@@ -959,9 +1009,11 @@ namespace LiveKit.Proto {
     private readonly static uint FramerateFpsDefaultValue = 0;
 
     private uint framerateFps_;
-    /// <summary>
-    /// Output frame rate in frames per second.
-    /// </summary>
+    /**
+     * <summary>
+     *  Output frame rate in frames per second.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint FramerateFps {
@@ -989,9 +1041,11 @@ namespace LiveKit.Proto {
     private readonly static global::LiveKit.Proto.Pattern PatternDefaultValue = global::LiveKit.Proto.Pattern.Gradient;
 
     private global::LiveKit.Proto.Pattern pattern_;
-    /// <summary>
-    /// Pattern to render.
-    /// </summary>
+    /**
+     * <summary>
+     *  Pattern to render.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.Pattern Pattern {
@@ -1212,10 +1266,12 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Wall clock with millisecond precision, rendered on the GPU. Shows the
-  /// local time of the machine that runs the FFI server.
-  /// </summary>
+  /**
+   * <summary>
+   *  Wall clock with millisecond precision, rendered on the GPU. Shows the
+   *  local time of the machine that runs the FFI server.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ClockVideoSourceConfig : pb::IMessage<ClockVideoSourceConfig>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1267,9 +1323,11 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "resolution" field.</summary>
     public const int ResolutionFieldNumber = 1;
     private global::LiveKit.Proto.VideoSourceResolution resolution_;
-    /// <summary>
-    /// Output resolution.
-    /// </summary>
+    /**
+     * <summary>
+     *  Output resolution.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.VideoSourceResolution Resolution {
@@ -1284,9 +1342,11 @@ namespace LiveKit.Proto {
     private readonly static uint FramerateFpsDefaultValue = 0;
 
     private uint framerateFps_;
-    /// <summary>
-    /// Output frame rate in frames per second.
-    /// </summary>
+    /**
+     * <summary>
+     *  Output frame rate in frames per second.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint FramerateFps {
@@ -1564,9 +1624,11 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "resolution" field.</summary>
     public const int ResolutionFieldNumber = 2;
     private global::LiveKit.Proto.VideoSourceResolution resolution_;
-    /// <summary>
-    /// Declared or discovered stream resolution.
-    /// </summary>
+    /**
+     * <summary>
+     *  Declared or discovered stream resolution.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.VideoSourceResolution Resolution {
@@ -1581,9 +1643,11 @@ namespace LiveKit.Proto {
     private readonly static global::LiveKit.Proto.VideoCodec CodecDefaultValue = global::LiveKit.Proto.VideoCodec.Vp8;
 
     private global::LiveKit.Proto.VideoCodec codec_;
-    /// <summary>
-    /// Codec produced by the source; encoded sources only.
-    /// </summary>
+    /**
+     * <summary>
+     *  Codec produced by the source; encoded sources only.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.VideoCodec Codec {
@@ -1609,11 +1673,13 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "recommended_publish_options" field.</summary>
     public const int RecommendedPublishOptionsFieldNumber = 4;
     private global::LiveKit.Proto.TrackPublishOptions recommendedPublishOptions_;
-    /// <summary>
-    /// Publish options derived from the source (codec, encoder backend, ...).
-    /// Merge application options (e.g. track source) over these when calling
-    /// PublishTrackRequest.
-    /// </summary>
+    /**
+     * <summary>
+     *  Publish options derived from the source (codec, encoder backend, ...).
+     *  Merge application options (e.g. track source) over these when calling
+     *  PublishTrackRequest.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.TrackPublishOptions RecommendedPublishOptions {
@@ -1626,10 +1692,12 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "video_source" field.</summary>
     public const int VideoSourceFieldNumber = 5;
     private global::LiveKit.Proto.OwnedVideoSource videoSource_;
-    /// <summary>
-    /// RTC video source fed by this capture source; pass its handle to
-    /// CreateVideoTrackRequest. Owned by the client like any other handle.
-    /// </summary>
+    /**
+     * <summary>
+     *  RTC video source fed by this capture source; pass its handle to
+     *  CreateVideoTrackRequest. Owned by the client like any other handle.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.OwnedVideoSource VideoSource {
@@ -2156,13 +2224,15 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Create a new capture source from configuration.
-  ///
-  /// Completes asynchronously with a NewCaptureSourceCallback: construction
-  /// starts the producer and may wait for its first output to discover stream
-  /// settings.
-  /// </summary>
+  /**
+   * <summary>
+   *  Create a new capture source from configuration.
+   * 
+   *  Completes asynchronously with a NewCaptureSourceCallback: construction
+   *  starts the producer and may wait for its first output to discover stream
+   *  settings.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class NewCaptureSourceRequest : pb::IMessage<NewCaptureSourceRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3128,9 +3198,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Start pumping frames from a capture source into its RTC video source.
-  /// </summary>
+  /**
+   * <summary>
+   *  Start pumping frames from a capture source into its RTC video source.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class StartCaptureRequest : pb::IMessage<StartCaptureRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3558,10 +3630,12 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Signal a running capture to stop after the frame in flight without waiting
-  /// for its thread to exit. Stopping an already-finished capture is a no-op.
-  /// </summary>
+  /**
+   * <summary>
+   *  Signal a running capture to stop after the frame in flight without waiting
+   *  for its thread to exit. Stopping an already-finished capture is a no-op.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class StopCaptureRequest : pb::IMessage<StopCaptureRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3989,10 +4063,12 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Consume a running capture and wait asynchronously for its pump thread to
-  /// exit. This does not signal the capture to stop.
-  /// </summary>
+  /**
+   * <summary>
+   *  Consume a running capture and wait asynchronously for its pump thread to
+   *  exit. This does not signal the capture to stop.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class JoinCaptureRequest : pb::IMessage<JoinCaptureRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -5008,9 +5084,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Completes JoinCaptureRequest with the pump's terminal result.
-  /// </summary>
+  /**
+   * <summary>
+   *  Completes JoinCaptureRequest with the pump's terminal result.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class JoinCaptureCallback : pb::IMessage<JoinCaptureCallback>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
