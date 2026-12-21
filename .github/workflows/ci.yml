@@ -9,6 +9,16 @@ on:
   push:
     branches: [main]
   pull_request:
+    # Skip the Unity jobs on PRs that only touch docs, changesets or other
+    # repo config. Later patterns override earlier ones.
+    paths:
+      - "**"
+      - "!**.md"
+      - "!**.md.meta"
+      - "!.changeset/**"
+      - "!Documentation~/**"
+      - "!.github/**"
+      - ".github/workflows/ci.yml"
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -217,6 +227,27 @@ jobs:
         unityVersion: [6000.0.49f1]
         targetPlatform: [StandaloneWindows64]
    steps:
+     # The Windows runner sometimes boots with the Docker service stopped, which
+     # unity-builder needs. Workaround from https://github.com/actions/runner-images/issues/13729
+     - name: Start Docker service
+       shell: pwsh
+       run: |
+         if ((Get-Service docker).Status -ne 'Running') { Start-Service docker }
+         docker info > $null
+     # C: has too little free space on windows-2025 for the Unity editor image,
+     # so keep Docker's images and containers on D:.
+     - name: "Move Docker storage to D:"
+       shell: pwsh
+       run: |
+         Get-PSDrive C, D | Format-Table Name, @{n='UsedGB';e={[math]::Round($_.Used/1GB,1)}}, @{n='FreeGB';e={[math]::Round($_.Free/1GB,1)}}
+         Stop-Service docker
+         $configPath = 'C:\ProgramData\docker\config\daemon.json'
+         $config = if (Test-Path $configPath) { Get-Content $configPath -Raw | ConvertFrom-Json } else { [pscustomobject]@{} }
+         $config | Add-Member -NotePropertyName 'data-root' -NotePropertyValue 'D:\docker' -Force
+         New-Item -ItemType Directory -Force (Split-Path $configPath) > $null
+         $config | ConvertTo-Json | Set-Content $configPath
+         Start-Service docker
+         docker info --format 'Docker root: {{.DockerRootDir}}'
      - name: Checkout
        uses: actions/checkout@v4
        with:
@@ -270,6 +301,14 @@ jobs:
            Library-${{ env.UNITY_PROJECT_PATH }}-${{ matrix.targetPlatform }}-
            Library-${{ env.UNITY_PROJECT_PATH }}-
            Library-
+     - name: Pin Unity Hub 3.x
+       # Hub 4 (Homebrew, Nov 2026) removed `--headless install`, which game-ci/unity-builder@v4 uses.
+       # unity-builder skips its own Hub install when /Applications/Unity Hub.app already exists.
+       run: |
+         curl -fsSL -o "$RUNNER_TEMP/hub.dmg" https://public-cdn.cloud.unity3d.com/hub/prod/3.22.6/UnityHubSetup-3.22.6-arm64.dmg
+         hdiutil attach "$RUNNER_TEMP/hub.dmg" -nobrowse -mountpoint /Volumes/UnityHub
+         cp -R "/Volumes/UnityHub/Unity Hub.app" /Applications/
+         hdiutil detach /Volumes/UnityHub
      - name: Build
        uses: game-ci/unity-builder@v4
        env:
@@ -280,6 +319,7 @@ jobs:
          projectPath: ${{ env.UNITY_PROJECT_PATH }}
          unityVersion: ${{ matrix.unityVersion }}
          targetPlatform: ${{ matrix.targetPlatform }}
+         cacheUnityInstallationOnMac: true
      - name: Upload Build
        uses: actions/upload-artifact@v4
        with:

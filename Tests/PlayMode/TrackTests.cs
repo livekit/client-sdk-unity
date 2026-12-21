@@ -175,6 +175,55 @@ namespace LiveKit.PlayModeTests
         }
 
         [UnityTest, Category("E2E")]
+        public IEnumerator RemoteTrackPublication_SetFecProtection_DoesNotThrow()
+        {
+            var (publisher, subscriber) = TwoPeers();
+            using var context = new TestRoomContext(new[] { publisher, subscriber });
+            yield return context.ConnectAll();
+            Assert.IsNull(context.ConnectionError, context.ConnectionError);
+
+            var publisherRoom = context.Rooms[0];
+            var subscriberRoom = context.Rooms[1];
+
+            var videoSource = new TestVideoSource();
+            var localTrack = LocalVideoTrack.CreateVideoTrack(VideoTrackName, videoSource, publisherRoom);
+
+            var publishedExp = new Expectation(timeoutSeconds: 10f);
+            RemoteTrackPublication receivedPublication = null;
+            subscriberRoom.TrackPublished += (publication, participant) =>
+            {
+                receivedPublication = publication;
+                publishedExp.Fulfill();
+            };
+
+            // Publisher FEC only applies without simulcast.
+            var options = VideoOptions();
+            options.Simulcast = false;
+            options.Fec = new FecProtection
+            {
+                Mode = FecProtectionMode.FecModeFixed,
+                Level = FecProtectionLevel.FecLevelHigh,
+            };
+            var pub = publisherRoom.LocalParticipant.PublishTrack(localTrack, options);
+            yield return pub;
+            Assert.IsFalse(pub.IsError);
+
+            yield return publishedExp.Wait();
+            Assert.IsNull(publishedExp.Error);
+            Assert.IsNotNull(receivedPublication);
+
+            Assert.DoesNotThrow(() => receivedPublication.SetFecProtection(new FecProtection
+            {
+                Mode = FecProtectionMode.FecModeMinimum,
+                Level = FecProtectionLevel.FecLevelLow,
+            }));
+            Assert.DoesNotThrow(() => receivedPublication.SetFecProtection(new FecProtection
+            {
+                Mode = FecProtectionMode.FecModeDisabled,
+            }));
+        }
+
+        [UnityTest, Category("E2E")]
         public IEnumerator RemoteTrackPublication_Unsubscribe_UpdatesFlagAndTriggersEvent()
         {
             var (publisher, subscriber) = TwoPeers();

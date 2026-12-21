@@ -107,6 +107,9 @@ namespace LiveKit.Internal.FFI
                 case SetLocalNameRequest updateLocalNameRequest:
                     ffiRequest.SetLocalName = updateLocalNameRequest;
                     break;
+                case SimulateScenarioRequest simulateScenarioRequest:
+                    ffiRequest.SimulateScenario = simulateScenarioRequest;
+                    break;
                 case SetLocalAttributesRequest setLocalAttributesRequest:
                     ffiRequest.SetLocalAttributes = setLocalAttributesRequest;
                     break;
@@ -151,6 +154,19 @@ namespace LiveKit.Internal.FFI
                     break;
                 case RemixAndResampleRequest remixAndResampleRequest:
                     ffiRequest.RemixAndResample = remixAndResampleRequest;
+                    break;
+                // Audio processing module
+                case NewApmRequest newApmRequest:
+                    ffiRequest.NewApm = newApmRequest;
+                    break;
+                case ApmProcessStreamRequest apmProcessStreamRequest:
+                    ffiRequest.ApmProcessStream = apmProcessStreamRequest;
+                    break;
+                case ApmProcessReverseStreamRequest apmProcessReverseStreamRequest:
+                    ffiRequest.ApmProcessReverseStream = apmProcessReverseStreamRequest;
+                    break;
+                case ApmSetStreamDelayRequest apmSetStreamDelayRequest:
+                    ffiRequest.ApmSetStreamDelay = apmSetStreamDelayRequest;
                     break;
                 // PlatformAudio
                 case NewPlatformAudioRequest newPlatformAudioRequest:
@@ -235,6 +251,9 @@ namespace LiveKit.Internal.FFI
                     break;
                 case SetRemoteTrackPublicationQualityRequest setRemoteTrackPublicationQualityRequest:
                     ffiRequest.SetRemoteTrackPublicationQuality = setRemoteTrackPublicationQualityRequest;
+                    break;
+                case SetRemoteTrackPublicationFecProtectionRequest setRemoteTrackPublicationFecProtectionRequest:
+                    ffiRequest.SetRemoteTrackPublicationFecProtection = setRemoteTrackPublicationFecProtectionRequest;
                     break;
                 // Data Track
                 case PublishDataTrackRequest publishDataTrackRequest:

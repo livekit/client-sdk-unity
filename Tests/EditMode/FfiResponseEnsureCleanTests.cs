@@ -18,6 +18,7 @@ namespace LiveKit.EditModeTests
         [TestCase(nameof(FfiResponse.ByteStreamOpen), typeof(ByteStreamOpenResponse))]
         [TestCase(nameof(FfiResponse.SendStreamHeader), typeof(SendStreamHeaderResponse))]
         [TestCase(nameof(FfiResponse.SetRemoteTrackPublicationQuality), typeof(SetRemoteTrackPublicationQualityResponse))]
+        [TestCase(nameof(FfiResponse.SetRemoteTrackPublicationFecProtection), typeof(SetRemoteTrackPublicationFecProtectionResponse))]
         [TestCase(nameof(FfiResponse.SendChatMessage), typeof(SendChatMessageResponse))]
         public void EnsureClean_Throws_ForOneofCases(string oneofProperty, Type messageType)
         {
