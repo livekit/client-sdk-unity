@@ -227,6 +227,13 @@ jobs:
         unityVersion: [6000.0.49f1]
         targetPlatform: [StandaloneWindows64]
    steps:
+     # The Windows runner sometimes boots with the Docker service stopped, which
+     # unity-builder needs. Workaround from https://github.com/actions/runner-images/issues/13729
+     - name: Start Docker service
+       shell: pwsh
+       run: |
+         if ((Get-Service docker).Status -ne 'Running') { Start-Service docker }
+         docker info > $null
      - name: Checkout
        uses: actions/checkout@v4
        with:
