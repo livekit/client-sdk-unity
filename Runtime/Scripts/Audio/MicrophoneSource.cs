@@ -234,7 +234,7 @@ namespace LiveKit
             // recover from interruption. Poll for readiness instead of using arbitrary delay.
             yield return WaitForMicrophoneReady();
 
-            // A resume is a new audio path: drop whatever the processing stage buffered before.
+            // A resume is a new audio path: start the processing stage over.
             ResetAudioProcessing();
             yield return StartMicrophone();
         }
