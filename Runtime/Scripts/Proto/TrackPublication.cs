@@ -66,11 +66,9 @@ namespace LiveKit.Proto {
 
   }
   #region Enums
-  /**
-   * <summary>
-   *  Video quality for simulcasted tracks.
-   * </summary>
-   */
+  /// <summary>
+  /// Video quality for simulcasted tracks.
+  /// </summary>
   public enum VideoQuality {
     [pbr::OriginalName("VIDEO_QUALITY_LOW")] Low = 0,
     [pbr::OriginalName("VIDEO_QUALITY_MEDIUM")] Medium = 1,
@@ -80,11 +78,9 @@ namespace LiveKit.Proto {
   #endregion
 
   #region Messages
-  /**
-   * <summary>
-   *  Enable/Disable a remote track publication
-   * </summary>
-   */
+  /// <summary>
+  /// Enable/Disable a remote track publication
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class EnableRemoteTrackPublicationRequest : pb::IMessage<EnableRemoteTrackPublicationRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -513,11 +509,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  update a remote track publication dimension
-   * </summary>
-   */
+  /// <summary>
+  /// update a remote track publication dimension
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class UpdateRemoteTrackPublicationDimensionRequest : pb::IMessage<UpdateRemoteTrackPublicationDimensionRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -998,11 +992,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  For tracks that support simulcasting, adjust subscribed quality.
-   * </summary>
-   */
+  /// <summary>
+  /// For tracks that support simulcasting, adjust subscribed quality.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SetRemoteTrackPublicationQualityRequest : pb::IMessage<SetRemoteTrackPublicationQualityRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1431,12 +1423,10 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Request FlexFEC repair packets from the SFU for a subscribed video track.
-   *  The protection is kept across resubscriptions and takes effect without renegotiation.
-   * </summary>
-   */
+  /// <summary>
+  /// Request FlexFEC repair packets from the SFU for a subscribed video track.
+  /// The protection is kept across resubscriptions and takes effect without renegotiation.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SetRemoteTrackPublicationFecProtectionRequest : pb::IMessage<SetRemoteTrackPublicationFecProtectionRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1859,13 +1849,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Change the FlexFEC protection a published video track sends, without renegotiation.
-   *  The protection is kept for republishing after a full reconnect. It has no effect on audio or
-   *  simulcast tracks, or when the room disables FlexFEC (RoomOptions.flex_fec).
-   * </summary>
-   */
+  /// <summary>
+  /// Change the FlexFEC protection a published video track sends, without renegotiation.
+  /// The protection is kept for republishing after a full reconnect. It has no effect on audio or
+  /// simulcast tracks, or when the room disables FlexFEC (RoomOptions.flex_fec).
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SetLocalTrackPublicationFecProtectionRequest : pb::IMessage<SetLocalTrackPublicationFecProtectionRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE

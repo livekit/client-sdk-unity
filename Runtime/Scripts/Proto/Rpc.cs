@@ -385,11 +385,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  FFI Requests
-   * </summary>
-   */
+  /// <summary>
+  /// FFI Requests
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PerformRpcRequest : pb::IMessage<PerformRpcRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -1810,11 +1808,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  FFI Responses
-   * </summary>
-   */
+  /// <summary>
+  /// FFI Responses
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PerformRpcResponse : pb::IMessage<PerformRpcResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2564,11 +2560,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  FFI Callbacks
-   * </summary>
-   */
+  /// <summary>
+  /// FFI Callbacks
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PerformRpcCallback : pb::IMessage<PerformRpcCallback>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2881,11 +2875,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  FFI Events
-   * </summary>
-   */
+  /// <summary>
+  /// FFI Events
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class RpcMethodInvocationEvent : pb::IMessage<RpcMethodInvocationEvent>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
