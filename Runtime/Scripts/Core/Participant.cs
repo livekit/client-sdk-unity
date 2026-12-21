@@ -626,11 +626,22 @@ namespace LiveKit
         internal RemoteParticipant(OwnedParticipant participant, Room room) : base(participant, room) { }
     }
 
+    /// <summary>
+    /// YieldInstruction for publishing a local track. Returned by <see cref="LocalParticipant.PublishTrack"/>.
+    /// </summary>
+    /// <remarks>
+    /// Read <see cref="Error"/> after checking <see cref="YieldInstruction.IsError"/>.
+    /// </remarks>
     public sealed class PublishTrackInstruction : YieldInstruction
     {
         private ulong _asyncId;
         private Dictionary<string, TrackPublication> _internalTracks;
         private ILocalTrack _localTrack;
+
+        /// <summary>
+        /// The error message if the publish failed, otherwise null.
+        /// </summary>
+        public string Error { get; private set; }
 
         internal PublishTrackInstruction(ulong asyncId, ILocalTrack localTrack, Dictionary<string, TrackPublication> internalTracks)
         {
@@ -648,7 +659,16 @@ namespace LiveKit
             if (e.AsyncId != _asyncId)
                 return;
 
-            IsError = !string.IsNullOrEmpty(e.Error);
+            // A failed publish carries an error and no publication. Reading e.Publication would
+            // throw a NullReferenceException and the error would be lost, so stop here.
+            if (!string.IsNullOrEmpty(e.Error) || e.Publication == null)
+            {
+                Error = e.Error;
+                IsError = true;
+                IsDone = true;
+                return;
+            }
+
             IsDone = true;
             var publication = new LocalTrackPublication(e.Publication.Info, FfiHandle.FromOwnedHandle(e.Publication.Handle));
             publication.UpdateTrack(_localTrack as Track);
