@@ -134,9 +134,11 @@ namespace LiveKit.Proto {
     [pbr::OriginalName("TF_ECHO_CANCELLATION")] TfEchoCancellation = 3,
     [pbr::OriginalName("TF_NOISE_SUPPRESSION")] TfNoiseSuppression = 4,
     [pbr::OriginalName("TF_ENHANCED_NOISE_CANCELLATION")] TfEnhancedNoiseCancellation = 5,
-    /// <summary>
-    /// client will buffer audio once available and send it to the server via bytes stream once connected
-    /// </summary>
+    /**
+     * <summary>
+     *  client will buffer audio once available and send it to the server via bytes stream once connected
+     * </summary>
+     */
     [pbr::OriginalName("TF_PRECONNECT_BUFFER")] TfPreconnectBuffer = 6,
   }
 
@@ -149,9 +151,11 @@ namespace LiveKit.Proto {
   #endregion
 
   #region Messages
-  /// <summary>
-  /// Create a new VideoTrack from a VideoSource
-  /// </summary>
+  /**
+   * <summary>
+   *  Create a new VideoTrack from a VideoSource
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class CreateVideoTrackRequest : pb::IMessage<CreateVideoTrackRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -625,9 +629,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Create a new AudioTrack from a AudioSource
-  /// </summary>
+  /**
+   * <summary>
+   *  Create a new AudioTrack from a AudioSource
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class CreateAudioTrackRequest : pb::IMessage<CreateAudioTrackRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3803,9 +3809,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Mute/UnMute a track
-  /// </summary>
+  /**
+   * <summary>
+   *  Mute/UnMute a track
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class LocalTrackMuteRequest : pb::IMessage<LocalTrackMuteRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4288,9 +4296,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Enable/Disable a remote track
-  /// </summary>
+  /**
+   * <summary>
+   *  Enable/Disable a remote track
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class EnableRemoteTrackRequest : pb::IMessage<EnableRemoteTrackRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -5120,9 +5130,11 @@ namespace LiveKit.Proto {
     private readonly static string ParticipantIdentityDefaultValue = "";
 
     private string participantIdentity_;
-    /// <summary>
-    /// The participant identity this permission applies to.
-    /// </summary>
+    /**
+     * <summary>
+     *  The participant identity this permission applies to.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantIdentity {
@@ -5149,9 +5161,11 @@ namespace LiveKit.Proto {
     private readonly static bool AllowAllDefaultValue = false;
 
     private bool allowAll_;
-    /// <summary>
-    /// Grant permission to all all tracks. Takes precedence over allowedTrackSids.
-    /// </summary>
+    /**
+     * <summary>
+     *  Grant permission to all all tracks. Takes precedence over allowedTrackSids.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool AllowAll {
@@ -5179,9 +5193,11 @@ namespace LiveKit.Proto {
     private static readonly pb::FieldCodec<string> _repeated_allowedTrackSids_codec
         = pb::FieldCodec.ForString(26);
     private readonly pbc::RepeatedField<string> allowedTrackSids_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// List of track sids to grant permission to.
-    /// </summary>
+    /**
+     * <summary>
+     *  List of track sids to grant permission to.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> AllowedTrackSids {

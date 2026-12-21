@@ -255,6 +255,9 @@ namespace LiveKit.Internal.FFI
                 case SetRemoteTrackPublicationFecProtectionRequest setRemoteTrackPublicationFecProtectionRequest:
                     ffiRequest.SetRemoteTrackPublicationFecProtection = setRemoteTrackPublicationFecProtectionRequest;
                     break;
+                case SetLocalTrackPublicationFecProtectionRequest setLocalTrackPublicationFecProtectionRequest:
+                    ffiRequest.SetLocalTrackPublicationFecProtection = setLocalTrackPublicationFecProtectionRequest;
+                    break;
                 // Data Track
                 case PublishDataTrackRequest publishDataTrackRequest:
                     ffiRequest.PublishDataTrack = publishDataTrackRequest;

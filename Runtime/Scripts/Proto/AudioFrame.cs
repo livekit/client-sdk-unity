@@ -232,9 +232,11 @@ namespace LiveKit.Proto {
   }
   #region Enums
   public enum SoxResamplerDataType {
-    /// <summary>
-    /// TODO(theomonnom): support other datatypes (shouldn't really be needed)
-    /// </summary>
+    /**
+     * <summary>
+     *  TODO(theomonnom): support other datatypes (shouldn't really be needed)
+     * </summary>
+     */
     [pbr::OriginalName("SOXR_DATATYPE_INT16I")] SoxrDatatypeInt16I = 0,
     [pbr::OriginalName("SOXR_DATATYPE_INT16S")] SoxrDatatypeInt16S = 1,
   }
@@ -248,29 +250,41 @@ namespace LiveKit.Proto {
   }
 
   public enum SoxFlagBits {
-    /// <summary>
-    /// 1 &lt;&lt; 0
-    /// </summary>
+    /**
+     * <summary>
+     *  1 &lt;&lt; 0
+     * </summary>
+     */
     [pbr::OriginalName("SOXR_ROLLOFF_SMALL")] SoxrRolloffSmall = 0,
-    /// <summary>
-    /// 1 &lt;&lt; 1
-    /// </summary>
+    /**
+     * <summary>
+     *  1 &lt;&lt; 1
+     * </summary>
+     */
     [pbr::OriginalName("SOXR_ROLLOFF_MEDIUM")] SoxrRolloffMedium = 1,
-    /// <summary>
-    /// 1 &lt;&lt; 2
-    /// </summary>
+    /**
+     * <summary>
+     *  1 &lt;&lt; 2
+     * </summary>
+     */
     [pbr::OriginalName("SOXR_ROLLOFF_NONE")] SoxrRolloffNone = 2,
-    /// <summary>
-    /// 1 &lt;&lt; 3
-    /// </summary>
+    /**
+     * <summary>
+     *  1 &lt;&lt; 3
+     * </summary>
+     */
     [pbr::OriginalName("SOXR_HIGH_PREC_CLOCK")] SoxrHighPrecClock = 3,
-    /// <summary>
-    /// 1 &lt;&lt; 4
-    /// </summary>
+    /**
+     * <summary>
+     *  1 &lt;&lt; 4
+     * </summary>
+     */
     [pbr::OriginalName("SOXR_DOUBLE_PRECISION")] SoxrDoublePrecision = 4,
-    /// <summary>
-    /// 1 &lt;&lt; 5
-    /// </summary>
+    /**
+     * <summary>
+     *  1 &lt;&lt; 5
+     * </summary>
+     */
     [pbr::OriginalName("SOXR_VR")] SoxrVr = 5,
   }
 
@@ -280,24 +294,30 @@ namespace LiveKit.Proto {
   }
 
   public enum AudioSourceType {
-    /// <summary>
-    /// Push-based audio source - manually capture frames via CaptureAudioFrameRequest
-    /// </summary>
+    /**
+     * <summary>
+     *  Push-based audio source - manually capture frames via CaptureAudioFrameRequest
+     * </summary>
+     */
     [pbr::OriginalName("AUDIO_SOURCE_NATIVE")] AudioSourceNative = 0,
-    /// <summary>
-    /// Platform ADM-based audio source - captures from microphone automatically
-    /// Requires PlatformAudio to be created first to enable ADM recording
-    /// </summary>
+    /**
+     * <summary>
+     *  Platform ADM-based audio source - captures from microphone automatically
+     *  Requires PlatformAudio to be created first to enable ADM recording
+     * </summary>
+     */
     [pbr::OriginalName("AUDIO_SOURCE_PLATFORM")] AudioSourcePlatform = 1,
   }
 
   #endregion
 
   #region Messages
-  /// <summary>
-  /// Create a new AudioStream
-  /// AudioStream is used to receive audio frames from a track
-  /// </summary>
+  /**
+   * <summary>
+   *  Create a new AudioStream
+   *  AudioStream is used to receive audio frames from a track
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class NewAudioStreamRequest : pb::IMessage<NewAudioStreamRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -465,9 +485,11 @@ namespace LiveKit.Proto {
     private readonly static string AudioFilterModuleIdDefaultValue = "";
 
     private string audioFilterModuleId_;
-    /// <summary>
-    /// Unique identifier passed in LoadAudioFilterPluginRequest
-    /// </summary>
+    /**
+     * <summary>
+     *  Unique identifier passed in LoadAudioFilterPluginRequest
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AudioFilterModuleId {
@@ -547,17 +569,19 @@ namespace LiveKit.Proto {
     private readonly static uint QueueSizeFramesDefaultValue = 0;
 
     private uint queueSizeFrames_;
-    /// <summary>
-    /// Maximum number of queued WebRTC sink frames. Each frame is typically 10 ms
-    /// of decoded PCM audio on the receive path. Omit this field to use the
-    /// default bounded queue size of 10 frames. Set it to 0 to request unbounded
-    /// buffering.
-    ///
-    /// If your application consumes both audio and video, keep the queue sizing
-    /// strategy coordinated across both streams. Using a much larger queue, or
-    /// unbounded buffering, for only one of them can increase end-to-end latency
-    /// for that stream and cause audio/video drift.
-    /// </summary>
+    /**
+     * <summary>
+     *  Maximum number of queued WebRTC sink frames. Each frame is typically 10 ms
+     *  of decoded PCM audio on the receive path. Omit this field to use the
+     *  default bounded queue size of 10 frames. Set it to 0 to request unbounded
+     *  buffering.
+     * 
+     *  If your application consumes both audio and video, keep the queue sizing
+     *  strategy coordinated across both streams. Using a much larger queue, or
+     *  unbounded buffering, for only one of them can increase end-to-end latency
+     *  for that stream and cause audio/video drift.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QueueSizeFrames {
@@ -1370,17 +1394,19 @@ namespace LiveKit.Proto {
     private readonly static uint QueueSizeFramesDefaultValue = 0;
 
     private uint queueSizeFrames_;
-    /// <summary>
-    /// Maximum number of queued WebRTC sink frames. Each frame is typically 10 ms
-    /// of decoded PCM audio on the receive path. Omit this field to use the
-    /// default bounded queue size of 10 frames. Set it to 0 to request unbounded
-    /// buffering.
-    ///
-    /// If your application consumes both audio and video, keep the queue sizing
-    /// strategy coordinated across both streams. Using a much larger queue, or
-    /// unbounded buffering, for only one of them can increase end-to-end latency
-    /// for that stream and cause audio/video drift.
-    /// </summary>
+    /**
+     * <summary>
+     *  Maximum number of queued WebRTC sink frames. Each frame is typically 10 ms
+     *  of decoded PCM audio on the receive path. Omit this field to use the
+     *  default bounded queue size of 10 frames. Set it to 0 to request unbounded
+     *  buffering.
+     * 
+     *  If your application consumes both audio and video, keep the queue sizing
+     *  strategy coordinated across both streams. Using a much larger queue, or
+     *  unbounded buffering, for only one of them can increase end-to-end latency
+     *  for that stream and cause audio/video drift.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QueueSizeFrames {
@@ -1943,9 +1969,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Create a new AudioSource
-  /// </summary>
+  /**
+   * <summary>
+   *  Create a new AudioSource
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class NewAudioSourceRequest : pb::IMessage<NewAudioSourceRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2042,11 +2070,13 @@ namespace LiveKit.Proto {
     private readonly static uint SampleRateDefaultValue = 0;
 
     private uint sampleRate_;
-    /// <summary>
-    /// Sample rate in Hz. Optional - defaults to 48000 if not specified.
-    /// For AudioSourcePlatform: ignored, ADM uses hardware native sample rate.
-    /// For AudioSourceNative with queue_size_ms=0 (fast path): ignored, frame values used directly.
-    /// </summary>
+    /**
+     * <summary>
+     *  Sample rate in Hz. Optional - defaults to 48000 if not specified.
+     *  For AudioSourcePlatform: ignored, ADM uses hardware native sample rate.
+     *  For AudioSourceNative with queue_size_ms=0 (fast path): ignored, frame values used directly.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SampleRate {
@@ -2074,11 +2104,13 @@ namespace LiveKit.Proto {
     private readonly static uint NumChannelsDefaultValue = 0;
 
     private uint numChannels_;
-    /// <summary>
-    /// Number of audio channels. Optional - defaults to 1 (mono) if not specified.
-    /// For AudioSourcePlatform: ignored, ADM uses hardware native channels.
-    /// For AudioSourceNative with queue_size_ms=0 (fast path): ignored, frame values used directly.
-    /// </summary>
+    /**
+     * <summary>
+     *  Number of audio channels. Optional - defaults to 1 (mono) if not specified.
+     *  For AudioSourcePlatform: ignored, ADM uses hardware native channels.
+     *  For AudioSourceNative with queue_size_ms=0 (fast path): ignored, frame values used directly.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NumChannels {
@@ -2133,10 +2165,12 @@ namespace LiveKit.Proto {
     private readonly static ulong PlatformAudioHandleDefaultValue = 0UL;
 
     private ulong platformAudioHandle_;
-    /// <summary>
-    /// For AudioSourcePlatform: the PlatformAudio handle to configure audio processing on.
-    /// If provided with options, audio processing will be configured on the PlatformAudio.
-    /// </summary>
+    /**
+     * <summary>
+     *  For AudioSourcePlatform: the PlatformAudio handle to configure audio processing on.
+     *  If provided with options, audio processing will be configured on the PlatformAudio.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong PlatformAudioHandle {
@@ -2636,10 +2670,12 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Push a frame to an AudioSource
-  /// The data provided must be available as long as the client receive the callback.
-  /// </summary>
+  /**
+   * <summary>
+   *  Push a frame to an AudioSource
+   *  The data provided must be available as long as the client receive the callback.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class CaptureAudioFrameRequest : pb::IMessage<CaptureAudioFrameRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3810,9 +3846,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Create a new AudioResampler
-  /// </summary>
+  /**
+   * <summary>
+   *  Create a new AudioResampler
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class NewAudioResamplerRequest : pb::IMessage<NewAudioResamplerRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4181,9 +4219,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Remix and resample an audio frame
-  /// </summary>
+  /**
+   * <summary>
+   *  Remix and resample an audio frame
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class RemixAndResampleRequest : pb::IMessage<RemixAndResampleRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -5417,9 +5457,11 @@ namespace LiveKit.Proto {
     private readonly static ulong DataPtrDefaultValue = 0UL;
 
     private ulong dataPtr_;
-    /// <summary>
-    /// *mut i16
-    /// </summary>
+    /**
+     * <summary>
+     *  *mut i16
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong DataPtr {
@@ -5447,9 +5489,11 @@ namespace LiveKit.Proto {
     private readonly static uint SizeDefaultValue = 0;
 
     private uint size_;
-    /// <summary>
-    /// in bytes
-    /// </summary>
+    /**
+     * <summary>
+     *  in bytes
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Size {
@@ -6058,9 +6102,11 @@ namespace LiveKit.Proto {
     private readonly static ulong DataPtrDefaultValue = 0UL;
 
     private ulong dataPtr_;
-    /// <summary>
-    /// *mut i16
-    /// </summary>
+    /**
+     * <summary>
+     *  *mut i16
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong DataPtr {
@@ -6088,9 +6134,11 @@ namespace LiveKit.Proto {
     private readonly static uint SizeDefaultValue = 0;
 
     private uint size_;
-    /// <summary>
-    /// in bytes
-    /// </summary>
+    /**
+     * <summary>
+     *  in bytes
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Size {
@@ -7998,9 +8046,11 @@ namespace LiveKit.Proto {
     private readonly static ulong DataPtrDefaultValue = 0UL;
 
     private ulong dataPtr_;
-    /// <summary>
-    /// *const i16
-    /// </summary>
+    /**
+     * <summary>
+     *  *const i16
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong DataPtr {
@@ -8028,9 +8078,11 @@ namespace LiveKit.Proto {
     private readonly static uint SizeDefaultValue = 0;
 
     private uint size_;
-    /// <summary>
-    /// in bytes
-    /// </summary>
+    /**
+     * <summary>
+     *  in bytes
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Size {
@@ -8296,9 +8348,11 @@ namespace LiveKit.Proto {
     private readonly static ulong OutputPtrDefaultValue = 0UL;
 
     private ulong outputPtr_;
-    /// <summary>
-    /// *const i16 (could be null)
-    /// </summary>
+    /**
+     * <summary>
+     *  *const i16 (could be null)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong OutputPtr {
@@ -8326,9 +8380,11 @@ namespace LiveKit.Proto {
     private readonly static uint SizeDefaultValue = 0;
 
     private uint size_;
-    /// <summary>
-    /// in bytes
-    /// </summary>
+    /**
+     * <summary>
+     *  in bytes
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Size {
@@ -8835,9 +8891,11 @@ namespace LiveKit.Proto {
     private readonly static ulong OutputPtrDefaultValue = 0UL;
 
     private ulong outputPtr_;
-    /// <summary>
-    /// *const i16 (could be null)
-    /// </summary>
+    /**
+     * <summary>
+     *  *const i16 (could be null)
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong OutputPtr {
@@ -8865,9 +8923,11 @@ namespace LiveKit.Proto {
     private readonly static uint SizeDefaultValue = 0;
 
     private uint size_;
-    /// <summary>
-    /// in bytes
-    /// </summary>
+    /**
+     * <summary>
+     *  in bytes
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Size {
@@ -9160,9 +9220,11 @@ namespace LiveKit.Proto {
     private readonly static ulong DataPtrDefaultValue = 0UL;
 
     private ulong dataPtr_;
-    /// <summary>
-    /// *const i16
-    /// </summary>
+    /**
+     * <summary>
+     *  *const i16
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong DataPtr {
@@ -11052,10 +11114,12 @@ namespace LiveKit.Proto {
     private readonly static bool PreferHardwareDefaultValue = false;
 
     private bool preferHardware_;
-    /// <summary>
-    /// Prefer hardware audio processing (e.g., iOS VPIO). Lower latency.
-    /// Only applies to AudioSourcePlatform. Default: true.
-    /// </summary>
+    /**
+     * <summary>
+     *  Prefer hardware audio processing (e.g., iOS VPIO). Lower latency.
+     *  Only applies to AudioSourcePlatform. Default: true.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool PreferHardware {
@@ -12794,9 +12858,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Audio Filter Plugin
-  /// </summary>
+  /**
+   * <summary>
+   *  Audio Filter Plugin
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class LoadAudioFilterPluginRequest : pb::IMessage<LoadAudioFilterPluginRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -12849,9 +12915,11 @@ namespace LiveKit.Proto {
     private readonly static string PluginPathDefaultValue = "";
 
     private string pluginPath_;
-    /// <summary>
-    /// path for ffi audio filter plugin
-    /// </summary>
+    /**
+     * <summary>
+     *  path for ffi audio filter plugin
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string PluginPath {
@@ -12878,9 +12946,11 @@ namespace LiveKit.Proto {
     private static readonly pb::FieldCodec<string> _repeated_dependencies_codec
         = pb::FieldCodec.ForString(18);
     private readonly pbc::RepeatedField<string> dependencies_ = new pbc::RepeatedField<string>();
-    /// <summary>
-    /// Optional: paths for dependency dylibs
-    /// </summary>
+    /**
+     * <summary>
+     *  Optional: paths for dependency dylibs
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<string> Dependencies {
@@ -12892,9 +12962,11 @@ namespace LiveKit.Proto {
     private readonly static string ModuleIdDefaultValue = "";
 
     private string moduleId_;
-    /// <summary>
-    /// Unique identifier of the plugin
-    /// </summary>
+    /**
+     * <summary>
+     *  Unique identifier of the plugin
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ModuleId {
@@ -13307,9 +13379,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Information about an audio device.
-  /// </summary>
+  /**
+   * <summary>
+   *  Information about an audio device.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class AudioDeviceInfo : pb::IMessage<AudioDeviceInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -13364,9 +13438,11 @@ namespace LiveKit.Proto {
     private readonly static uint IndexDefaultValue = 0;
 
     private uint index_;
-    /// <summary>
-    /// Device index (0-based). Note: indices can change when devices are added/removed.
-    /// </summary>
+    /**
+     * <summary>
+     *  Device index (0-based). Note: indices can change when devices are added/removed.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Index {
@@ -13394,9 +13470,11 @@ namespace LiveKit.Proto {
     private readonly static string NameDefaultValue = "";
 
     private string name_;
-    /// <summary>
-    /// Device name as reported by the operating system.
-    /// </summary>
+    /**
+     * <summary>
+     *  Device name as reported by the operating system.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -13423,14 +13501,16 @@ namespace LiveKit.Proto {
     private readonly static string GuidDefaultValue = "";
 
     private string guid_;
-    /// <summary>
-    /// Platform-specific unique device identifier (GUID).
-    /// This is stable across device additions/removals and should be preferred
-    /// over index for device selection. Format varies by platform:
-    /// - Windows: Device interface path
-    /// - macOS: AudioObjectID as string
-    /// - Linux: ALSA/PulseAudio device identifier
-    /// </summary>
+    /**
+     * <summary>
+     *  Platform-specific unique device identifier (GUID).
+     *  This is stable across device additions/removals and should be preferred
+     *  over index for device selection. Format varies by platform:
+     *  - Windows: Device interface path
+     *  - macOS: AudioObjectID as string
+     *  - Linux: ALSA/PulseAudio device identifier
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Guid {
@@ -13641,9 +13721,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Information about a PlatformAudio instance.
-  /// </summary>
+  /**
+   * <summary>
+   *  Information about a PlatformAudio instance.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PlatformAudioInfo : pb::IMessage<PlatformAudioInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -13697,9 +13779,11 @@ namespace LiveKit.Proto {
     private readonly static int RecordingDeviceCountDefaultValue = 0;
 
     private int recordingDeviceCount_;
-    /// <summary>
-    /// Number of available recording (microphone) devices.
-    /// </summary>
+    /**
+     * <summary>
+     *  Number of available recording (microphone) devices.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int RecordingDeviceCount {
@@ -13727,9 +13811,11 @@ namespace LiveKit.Proto {
     private readonly static int PlayoutDeviceCountDefaultValue = 0;
 
     private int playoutDeviceCount_;
-    /// <summary>
-    /// Number of available playout (speaker) devices.
-    /// </summary>
+    /**
+     * <summary>
+     *  Number of available playout (speaker) devices.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int PlayoutDeviceCount {
@@ -13917,9 +14003,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Owned PlatformAudio handle with info.
-  /// </summary>
+  /**
+   * <summary>
+   *  Owned PlatformAudio handle with info.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class OwnedPlatformAudio : pb::IMessage<OwnedPlatformAudio>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -14173,15 +14261,17 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Create a new PlatformAudio instance.
-  ///
-  /// This enables the platform ADM for microphone capture and speaker playout.
-  /// If another PlatformAudio instance exists, this reuses the same underlying ADM.
-  ///
-  /// The returned handle must be kept alive while platform audio is needed.
-  /// When all handles are released, the ADM is automatically disabled.
-  /// </summary>
+  /**
+   * <summary>
+   *  Create a new PlatformAudio instance.
+   * 
+   *  This enables the platform ADM for microphone capture and speaker playout.
+   *  If another PlatformAudio instance exists, this reuses the same underlying ADM.
+   * 
+   *  The returned handle must be kept alive while platform audio is needed.
+   *  When all handles are released, the ADM is automatically disabled.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class NewPlatformAudioRequest : pb::IMessage<NewPlatformAudioRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -14398,9 +14488,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "platform_audio" field.</summary>
     public const int PlatformAudioFieldNumber = 1;
-    /// <summary>
-    /// The PlatformAudio handle on success.
-    /// </summary>
+    /**
+     * <summary>
+     *  The PlatformAudio handle on success.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.OwnedPlatformAudio PlatformAudio {
@@ -14413,9 +14505,11 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "error" field.</summary>
     public const int ErrorFieldNumber = 2;
-    /// <summary>
-    /// Error message if creation failed.
-    /// </summary>
+    /**
+     * <summary>
+     *  Error message if creation failed.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Error {
@@ -14644,17 +14738,19 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Get available audio devices.
-  ///
-  /// Returns lists of available recording (microphone) and playout (speaker) devices.
-  ///
-  /// # Platform Notes
-  ///
-  /// - Desktop (Windows/macOS/Linux): Returns all available devices with names and GUIDs.
-  /// - Mobile (iOS/Android): Returns only one "default" device with empty name and GUID.
-  ///   Device enumeration is not meaningful on mobile - use for device count only.
-  /// </summary>
+  /**
+   * <summary>
+   *  Get available audio devices.
+   * 
+   *  Returns lists of available recording (microphone) and playout (speaker) devices.
+   * 
+   *  # Platform Notes
+   * 
+   *  - Desktop (Windows/macOS/Linux): Returns all available devices with names and GUIDs.
+   *  - Mobile (iOS/Android): Returns only one "default" device with empty name and GUID.
+   *    Device enumeration is not meaningful on mobile - use for device count only.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class GetAudioDevicesRequest : pb::IMessage<GetAudioDevicesRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -14707,9 +14803,11 @@ namespace LiveKit.Proto {
     private readonly static ulong PlatformAudioHandleDefaultValue = 0UL;
 
     private ulong platformAudioHandle_;
-    /// <summary>
-    /// The PlatformAudio handle.
-    /// </summary>
+    /**
+     * <summary>
+     *  The PlatformAudio handle.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong PlatformAudioHandle {
@@ -14925,9 +15023,11 @@ namespace LiveKit.Proto {
     private static readonly pb::FieldCodec<global::LiveKit.Proto.AudioDeviceInfo> _repeated_playoutDevices_codec
         = pb::FieldCodec.ForMessage(10, global::LiveKit.Proto.AudioDeviceInfo.Parser);
     private readonly pbc::RepeatedField<global::LiveKit.Proto.AudioDeviceInfo> playoutDevices_ = new pbc::RepeatedField<global::LiveKit.Proto.AudioDeviceInfo>();
-    /// <summary>
-    /// Available playout devices (speakers/headphones).
-    /// </summary>
+    /**
+     * <summary>
+     *  Available playout devices (speakers/headphones).
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::LiveKit.Proto.AudioDeviceInfo> PlayoutDevices {
@@ -14939,9 +15039,11 @@ namespace LiveKit.Proto {
     private static readonly pb::FieldCodec<global::LiveKit.Proto.AudioDeviceInfo> _repeated_recordingDevices_codec
         = pb::FieldCodec.ForMessage(18, global::LiveKit.Proto.AudioDeviceInfo.Parser);
     private readonly pbc::RepeatedField<global::LiveKit.Proto.AudioDeviceInfo> recordingDevices_ = new pbc::RepeatedField<global::LiveKit.Proto.AudioDeviceInfo>();
-    /// <summary>
-    /// Available recording devices (microphones).
-    /// </summary>
+    /**
+     * <summary>
+     *  Available recording devices (microphones).
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::LiveKit.Proto.AudioDeviceInfo> RecordingDevices {
@@ -14953,9 +15055,11 @@ namespace LiveKit.Proto {
     private readonly static string ErrorDefaultValue = "";
 
     private string error_;
-    /// <summary>
-    /// Error message if enumeration failed, empty/absent on success.
-    /// </summary>
+    /**
+     * <summary>
+     *  Error message if enumeration failed, empty/absent on success.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Error {
@@ -15146,18 +15250,20 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Set the recording device (microphone).
-  ///
-  /// Call this before creating audio tracks to select which microphone to use.
-  /// Use the GUID from AudioDeviceInfo for stable device selection across hot-plug events.
-  ///
-  /// # Platform Notes
-  ///
-  /// - Desktop: Works as expected - selects from enumerated devices.
-  /// - Mobile (iOS/Android): No-op. Mobile platforms handle microphone selection at the
-  ///   system level. This will succeed but has no effect. Skip calling on mobile.
-  /// </summary>
+  /**
+   * <summary>
+   *  Set the recording device (microphone).
+   * 
+   *  Call this before creating audio tracks to select which microphone to use.
+   *  Use the GUID from AudioDeviceInfo for stable device selection across hot-plug events.
+   * 
+   *  # Platform Notes
+   * 
+   *  - Desktop: Works as expected - selects from enumerated devices.
+   *  - Mobile (iOS/Android): No-op. Mobile platforms handle microphone selection at the
+   *    system level. This will succeed but has no effect. Skip calling on mobile.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SetRecordingDeviceRequest : pb::IMessage<SetRecordingDeviceRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -15211,9 +15317,11 @@ namespace LiveKit.Proto {
     private readonly static ulong PlatformAudioHandleDefaultValue = 0UL;
 
     private ulong platformAudioHandle_;
-    /// <summary>
-    /// The PlatformAudio handle.
-    /// </summary>
+    /**
+     * <summary>
+     *  The PlatformAudio handle.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong PlatformAudioHandle {
@@ -15241,9 +15349,11 @@ namespace LiveKit.Proto {
     private readonly static string DeviceIdDefaultValue = "";
 
     private string deviceId_;
-    /// <summary>
-    /// Device GUID from AudioDeviceInfo.guid - stable across device additions/removals.
-    /// </summary>
+    /**
+     * <summary>
+     *  Device GUID from AudioDeviceInfo.guid - stable across device additions/removals.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DeviceId {
@@ -15480,10 +15590,12 @@ namespace LiveKit.Proto {
     private readonly static string ErrorDefaultValue = "";
 
     private string error_;
-    /// <summary>
-    /// Error message if the operation failed.
-    /// Empty/absent on success (including no-op success on mobile).
-    /// </summary>
+    /**
+     * <summary>
+     *  Error message if the operation failed.
+     *  Empty/absent on success (including no-op success on mobile).
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Error {
@@ -15646,20 +15758,22 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Set the playout device (speaker/headphones).
-  ///
-  /// Call this before connecting to select which speaker to use for audio output.
-  /// Use the GUID from AudioDeviceInfo for stable device selection across hot-plug events.
-  ///
-  /// # Platform Notes
-  ///
-  /// - Desktop: Works as expected - selects from enumerated devices.
-  /// - Mobile (iOS/Android): No-op. Mobile platforms handle audio routing at the system level.
-  ///   This will succeed but has no effect. For audio routing on mobile:
-  ///   - iOS: Use AVAudioSession to control speaker/earpiece/Bluetooth routing
-  ///   - Android: Use AudioManager.setSpeakerphoneOn() to switch outputs
-  /// </summary>
+  /**
+   * <summary>
+   *  Set the playout device (speaker/headphones).
+   * 
+   *  Call this before connecting to select which speaker to use for audio output.
+   *  Use the GUID from AudioDeviceInfo for stable device selection across hot-plug events.
+   * 
+   *  # Platform Notes
+   * 
+   *  - Desktop: Works as expected - selects from enumerated devices.
+   *  - Mobile (iOS/Android): No-op. Mobile platforms handle audio routing at the system level.
+   *    This will succeed but has no effect. For audio routing on mobile:
+   *    - iOS: Use AVAudioSession to control speaker/earpiece/Bluetooth routing
+   *    - Android: Use AudioManager.setSpeakerphoneOn() to switch outputs
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SetPlayoutDeviceRequest : pb::IMessage<SetPlayoutDeviceRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -15713,9 +15827,11 @@ namespace LiveKit.Proto {
     private readonly static ulong PlatformAudioHandleDefaultValue = 0UL;
 
     private ulong platformAudioHandle_;
-    /// <summary>
-    /// The PlatformAudio handle.
-    /// </summary>
+    /**
+     * <summary>
+     *  The PlatformAudio handle.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong PlatformAudioHandle {
@@ -15743,9 +15859,11 @@ namespace LiveKit.Proto {
     private readonly static string DeviceIdDefaultValue = "";
 
     private string deviceId_;
-    /// <summary>
-    /// Device GUID from AudioDeviceInfo.guid - stable across device additions/removals.
-    /// </summary>
+    /**
+     * <summary>
+     *  Device GUID from AudioDeviceInfo.guid - stable across device additions/removals.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DeviceId {
@@ -15982,10 +16100,12 @@ namespace LiveKit.Proto {
     private readonly static string ErrorDefaultValue = "";
 
     private string error_;
-    /// <summary>
-    /// Error message if the operation failed.
-    /// Empty/absent on success (including no-op success on mobile).
-    /// </summary>
+    /**
+     * <summary>
+     *  Error message if the operation failed.
+     *  Empty/absent on success (including no-op success on mobile).
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Error {
@@ -16148,13 +16268,15 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Start recording from the microphone.
-  ///
-  /// Recording is started automatically when PlatformAudio is created.
-  /// Use this to resume recording after calling StopRecording.
-  /// This also turns on the system's recording privacy indicator.
-  /// </summary>
+  /**
+   * <summary>
+   *  Start recording from the microphone.
+   * 
+   *  Recording is started automatically when PlatformAudio is created.
+   *  Use this to resume recording after calling StopRecording.
+   *  This also turns on the system's recording privacy indicator.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class StartRecordingRequest : pb::IMessage<StartRecordingRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -16207,9 +16329,11 @@ namespace LiveKit.Proto {
     private readonly static ulong PlatformAudioHandleDefaultValue = 0UL;
 
     private ulong platformAudioHandle_;
-    /// <summary>
-    /// The PlatformAudio handle.
-    /// </summary>
+    /**
+     * <summary>
+     *  The PlatformAudio handle.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong PlatformAudioHandle {
@@ -16423,10 +16547,12 @@ namespace LiveKit.Proto {
     private readonly static string ErrorDefaultValue = "";
 
     private string error_;
-    /// <summary>
-    /// Error message if the operation failed.
-    /// Empty/absent on success.
-    /// </summary>
+    /**
+     * <summary>
+     *  Error message if the operation failed.
+     *  Empty/absent on success.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Error {
@@ -16589,13 +16715,15 @@ namespace LiveKit.Proto {
 
   }
 
-  /// <summary>
-  /// Stop recording from the microphone.
-  ///
-  /// Use this to temporarily stop recording without disposing PlatformAudio.
-  /// This will turn off the system's recording privacy indicator (e.g., on macOS/iOS).
-  /// Call StartRecording to resume recording.
-  /// </summary>
+  /**
+   * <summary>
+   *  Stop recording from the microphone.
+   * 
+   *  Use this to temporarily stop recording without disposing PlatformAudio.
+   *  This will turn off the system's recording privacy indicator (e.g., on macOS/iOS).
+   *  Call StartRecording to resume recording.
+   * </summary>
+   */
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class StopRecordingRequest : pb::IMessage<StopRecordingRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -16648,9 +16776,11 @@ namespace LiveKit.Proto {
     private readonly static ulong PlatformAudioHandleDefaultValue = 0UL;
 
     private ulong platformAudioHandle_;
-    /// <summary>
-    /// The PlatformAudio handle.
-    /// </summary>
+    /**
+     * <summary>
+     *  The PlatformAudio handle.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong PlatformAudioHandle {
@@ -16864,10 +16994,12 @@ namespace LiveKit.Proto {
     private readonly static string ErrorDefaultValue = "";
 
     private string error_;
-    /// <summary>
-    /// Error message if the operation failed.
-    /// Empty/absent on success.
-    /// </summary>
+    /**
+     * <summary>
+     *  Error message if the operation failed.
+     *  Empty/absent on success.
+     * </summary>
+     */
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Error {
