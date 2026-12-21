@@ -265,11 +265,9 @@ namespace LiveKit.Proto {
   #endregion
 
   #region Messages
-  /**
-   * <summary>
-   *  Information about a published data track.
-   * </summary>
-   */
+  /// <summary>
+  /// Information about a published data track.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackInfo : pb::IMessage<DataTrackInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -326,11 +324,9 @@ namespace LiveKit.Proto {
     private readonly static string NameDefaultValue = "";
 
     private string name_;
-    /**
-     * <summary>
-     *  Name of the track assigned by the publisher.
-     * </summary>
-     */
+    /// <summary>
+    /// Name of the track assigned by the publisher.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -357,11 +353,9 @@ namespace LiveKit.Proto {
     private readonly static string SidDefaultValue = "";
 
     private string sid_;
-    /**
-     * <summary>
-     *  SFU-assigned track identifier.
-     * </summary>
-     */
+    /// <summary>
+    /// SFU-assigned track identifier.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Sid {
@@ -388,11 +382,9 @@ namespace LiveKit.Proto {
     private readonly static bool UsesE2EeDefaultValue = false;
 
     private bool usesE2Ee_;
-    /**
-     * <summary>
-     *  Whether or not frames sent on the track use end-to-end encryption.
-     * </summary>
-     */
+    /// <summary>
+    /// Whether or not frames sent on the track use end-to-end encryption.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool UsesE2Ee {
@@ -418,11 +410,9 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "schema" field.</summary>
     public const int SchemaFieldNumber = 4;
     private global::LiveKit.Proto.DataTrackSchemaId schema_;
-    /**
-     * <summary>
-     *  Schema associated with frames sent on the track, if any.
-     * </summary>
-     */
+    /// <summary>
+    /// Schema associated with frames sent on the track, if any.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.DataTrackSchemaId Schema {
@@ -435,11 +425,9 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "frame_encoding" field.</summary>
     public const int FrameEncodingFieldNumber = 5;
     private global::LiveKit.Proto.DataTrackFrameEncoding frameEncoding_;
-    /**
-     * <summary>
-     *  Encoding of frames sent on the track, if specified.
-     * </summary>
-     */
+    /// <summary>
+    /// Encoding of frames sent on the track, if specified.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.DataTrackFrameEncoding FrameEncoding {
@@ -704,11 +692,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  A frame published on a data track.
-   * </summary>
-   */
+  /// <summary>
+  /// A frame published on a data track.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackFrame : pb::IMessage<DataTrackFrame>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2039,11 +2025,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Options for publishing a data track.
-   * </summary>
-   */
+  /// <summary>
+  /// Options for publishing a data track.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackOptions : pb::IMessage<DataTrackOptions>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2096,13 +2080,11 @@ namespace LiveKit.Proto {
     private readonly static string NameDefaultValue = "";
 
     private string name_;
-    /**
-     * <summary>
-     *  Track name used to identify the track to other participants.
-     * 
-     *  Must not be empty and must be unique per publisher.
-     * </summary>
-     */
+    /// <summary>
+    /// Track name used to identify the track to other participants.
+    ///
+    /// Must not be empty and must be unique per publisher.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -2127,11 +2109,9 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "schema" field.</summary>
     public const int SchemaFieldNumber = 2;
     private global::LiveKit.Proto.DataTrackSchemaId schema_;
-    /**
-     * <summary>
-     *  Schema describing frames sent on the track.
-     * </summary>
-     */
+    /// <summary>
+    /// Schema describing frames sent on the track.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.DataTrackSchemaId Schema {
@@ -2144,11 +2124,9 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "frame_encoding" field.</summary>
     public const int FrameEncodingFieldNumber = 3;
     private global::LiveKit.Proto.DataTrackFrameEncoding frameEncoding_;
-    /**
-     * <summary>
-     *  Encoding of frames sent on the track.
-     * </summary>
-     */
+    /// <summary>
+    /// Encoding of frames sent on the track.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.DataTrackFrameEncoding FrameEncoding {
@@ -2365,11 +2343,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Publish a data track
-   * </summary>
-   */
+  /// <summary>
+  /// Publish a data track
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PublishDataTrackRequest : pb::IMessage<PublishDataTrackRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3499,11 +3475,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Try pushing a frame to subscribers of the track.
-   * </summary>
-   */
+  /// <summary>
+  /// Try pushing a frame to subscribers of the track.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class LocalDataTrackTryPushRequest : pb::IMessage<LocalDataTrackTryPushRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -3972,11 +3946,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Checks if the track is still published.
-   * </summary>
-   */
+  /// <summary>
+  /// Checks if the track is still published.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class LocalDataTrackIsPublishedRequest : pb::IMessage<LocalDataTrackIsPublishedRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4407,12 +4379,10 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Checks if the track may have subscribers. False once the SFU has reported that no
-   *  participant subscribes to the track (data track dynacast): pushed frames are then dropped.
-   * </summary>
-   */
+  /// <summary>
+  /// Checks if the track may have subscribers. False once the SFU has reported that no
+  /// participant subscribes to the track (data track dynacast): pushed frames are then dropped.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class LocalDataTrackHasSubscribersRequest : pb::IMessage<LocalDataTrackHasSubscribersRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4843,11 +4813,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Unpublishes the track.
-   * </summary>
-   */
+  /// <summary>
+  /// Unpublishes the track.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class LocalDataTrackUnpublishRequest : pb::IMessage<LocalDataTrackUnpublishRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -5300,11 +5268,9 @@ namespace LiveKit.Proto {
     private readonly static string PublisherIdentityDefaultValue = "";
 
     private string publisherIdentity_;
-    /**
-     * <summary>
-     *  Identity of the remote participant who published the track.
-     * </summary>
-     */
+    /// <summary>
+    /// Identity of the remote participant who published the track.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string PublisherIdentity {
@@ -5533,13 +5499,11 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Handle to an active data track subscription.
-   * 
-   *  Dropping the handle will unsubscribe from the track.
-   * </summary>
-   */
+  /// <summary>
+  /// Handle to an active data track subscription.
+  ///
+  /// Dropping the handle will unsubscribe from the track.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class OwnedDataTrackStream : pb::IMessage<OwnedDataTrackStream>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -5747,11 +5711,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Reserved for future subscription options.
-   * </summary>
-   */
+  /// <summary>
+  /// Reserved for future subscription options.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackSubscribeOptions : pb::IMessage<DataTrackSubscribeOptions>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -5804,11 +5766,9 @@ namespace LiveKit.Proto {
     private readonly static uint BufferSizeDefaultValue = 0;
 
     private uint bufferSize_;
-    /**
-     * <summary>
-     *  Maximum number of frames to buffer internally.
-     * </summary>
-     */
+    /// <summary>
+    /// Maximum number of frames to buffer internally.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BufferSize {
@@ -5972,11 +5932,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Checks if the track is still published.
-   * </summary>
-   */
+  /// <summary>
+  /// Checks if the track is still published.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class RemoteDataTrackIsPublishedRequest : pb::IMessage<RemoteDataTrackIsPublishedRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -6407,11 +6365,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Track-level options that configure how the incoming-frame pipeline reassembles packets for a remote data track.
-   * </summary>
-   */
+  /// <summary>
+  /// Track-level options that configure how the incoming-frame pipeline reassembles packets for a remote data track.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class RemoteDataTrackPipelineOptions : pb::IMessage<RemoteDataTrackPipelineOptions>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -6464,13 +6420,11 @@ namespace LiveKit.Proto {
     private readonly static uint MaxPartialFramesDefaultValue = 0;
 
     private uint maxPartialFrames_;
-    /**
-     * <summary>
-     *  Maximum number of partial frames the depacketizer will track concurrently for this track.
-     * 
-     *  Zero is not a valid value; if a value of zero is provided, it will be clamped to one.
-     * </summary>
-     */
+    /// <summary>
+    /// Maximum number of partial frames the depacketizer will track concurrently for this track.
+    ///
+    /// Zero is not a valid value; if a value of zero is provided, it will be clamped to one.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MaxPartialFrames {
@@ -7056,11 +7010,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Subscribe to a data track.
-   * </summary>
-   */
+  /// <summary>
+  /// Subscribe to a data track.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SubscribeDataTrackRequest : pb::IMessage<SubscribeDataTrackRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -7529,15 +7481,13 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Signal readiness to handle the next frame.
-   * 
-   *  This allows the client to put backpressure on the internal receive buffer.
-   *  Sending this request will cause the next frame to be sent via `DataTrackStreamFrameReceived`
-   *  once one is available.
-   * </summary>
-   */
+  /// <summary>
+  /// Signal readiness to handle the next frame.
+  ///
+  /// This allows the client to put backpressure on the internal receive buffer.
+  /// Sending this request will cause the next frame to be sent via `DataTrackStreamFrameReceived`
+  /// once one is available.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackStreamReadRequest : pb::IMessage<DataTrackStreamReadRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -7801,11 +7751,9 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "eos_event" field.</summary>
     public const int EosEventFieldNumber = 1;
     private global::LiveKit.Proto.DataTrackStreamEOS eosEvent_;
-    /**
-     * <summary>
-     *  The end-of-stream event if the stream has already ended.
-     * </summary>
-     */
+    /// <summary>
+    /// The end-of-stream event if the stream has already ended.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.DataTrackStreamEOS EosEvent {
@@ -7965,11 +7913,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Event emitted on an active stream.
-   * </summary>
-   */
+  /// <summary>
+  /// Event emitted on an active stream.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackStreamEvent : pb::IMessage<DataTrackStreamEvent>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -8318,11 +8264,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  A frame was received.
-   * </summary>
-   */
+  /// <summary>
+  /// A frame was received.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackStreamFrameReceived : pb::IMessage<DataTrackStreamFrameReceived>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -8530,11 +8474,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Stream has ended.
-   * </summary>
-   */
+  /// <summary>
+  /// Stream has ended.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackStreamEOS : pb::IMessage<DataTrackStreamEOS>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -8583,12 +8525,10 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "error" field.</summary>
     public const int ErrorFieldNumber = 1;
     private global::LiveKit.Proto.SubscribeDataTrackError error_;
-    /**
-     * <summary>
-     *  Present if stream ended before any frames were emitted due to subscription establishment failing.
-     *  Absent if the stream ended normally (i.e., due to the track being unpublished).
-     * </summary>
-     */
+    /// <summary>
+    /// Present if stream ended before any frames were emitted due to subscription establishment failing.
+    /// Absent if the stream ended normally (i.e., due to the track being unpublished).
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.SubscribeDataTrackError Error {
@@ -8748,11 +8688,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Encoding used to interpret a data track schema definition.
-   * </summary>
-   */
+  /// <summary>
+  /// Encoding used to interpret a data track schema definition.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackSchemaEncoding : pb::IMessage<DataTrackSchemaEncoding>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -8834,12 +8772,10 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "custom" field.</summary>
     public const int CustomFieldNumber = 2;
-    /**
-     * <summary>
-     *  Identifier of a custom encoding not covered by the well-known cases.
-     *  This must be non-empty and no longer than 25 characters.
-     * </summary>
-     */
+    /// <summary>
+    /// Identifier of a custom encoding not covered by the well-known cases.
+    /// This must be non-empty and no longer than 25 characters.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Custom {
@@ -9060,11 +8996,9 @@ namespace LiveKit.Proto {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
-      /**
-       * <summary>
-       *  Well-known encoding for a schema definition.
-       * </summary>
-       */
+      /// <summary>
+      /// Well-known encoding for a schema definition.
+      /// </summary>
       public enum WellKnownSchemaEncoding {
         [pbr::OriginalName("WELL_KNOWN_SCHEMA_ENCODING_UNSPECIFIED")] Unspecified = 0,
         [pbr::OriginalName("WELL_KNOWN_SCHEMA_ENCODING_PROTOBUF")] Protobuf = 1,
@@ -9081,11 +9015,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Encoding used for frames sent on a data track.
-   * </summary>
-   */
+  /// <summary>
+  /// Encoding used for frames sent on a data track.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackFrameEncoding : pb::IMessage<DataTrackFrameEncoding>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -9167,12 +9099,10 @@ namespace LiveKit.Proto {
 
     /// <summary>Field number for the "custom" field.</summary>
     public const int CustomFieldNumber = 2;
-    /**
-     * <summary>
-     *  Identifier of a custom encoding not covered by the well-known cases.
-     *  This must be non-empty and no longer than 25 characters.
-     * </summary>
-     */
+    /// <summary>
+    /// Identifier of a custom encoding not covered by the well-known cases.
+    /// This must be non-empty and no longer than 25 characters.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Custom {
@@ -9393,11 +9323,9 @@ namespace LiveKit.Proto {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
-      /**
-       * <summary>
-       *  Well-known encoding for frame payloads.
-       * </summary>
-       */
+      /// <summary>
+      /// Well-known encoding for frame payloads.
+      /// </summary>
       public enum WellKnownFrameEncoding {
         [pbr::OriginalName("WELL_KNOWN_FRAME_ENCODING_UNSPECIFIED")] Unspecified = 0,
         [pbr::OriginalName("WELL_KNOWN_FRAME_ENCODING_ROS1")] Ros1 = 1,
@@ -9414,11 +9342,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Uniquely identifies a data track schema.
-   * </summary>
-   */
+  /// <summary>
+  /// Uniquely identifies a data track schema.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DataTrackSchemaId : pb::IMessage<DataTrackSchemaId>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -9470,11 +9396,9 @@ namespace LiveKit.Proto {
     private readonly static string NameDefaultValue = "";
 
     private string name_;
-    /**
-     * <summary>
-     *  Name component of the schema identifier.
-     * </summary>
-     */
+    /// <summary>
+    /// Name component of the schema identifier.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Name {
@@ -9499,11 +9423,9 @@ namespace LiveKit.Proto {
     /// <summary>Field number for the "encoding" field.</summary>
     public const int EncodingFieldNumber = 2;
     private global::LiveKit.Proto.DataTrackSchemaEncoding encoding_;
-    /**
-     * <summary>
-     *  Encoding of the schema definition.
-     * </summary>
-     */
+    /// <summary>
+    /// Encoding of the schema definition.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::LiveKit.Proto.DataTrackSchemaEncoding Encoding {
@@ -9687,11 +9609,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Define (store) a schema definition for the local participant.
-   * </summary>
-   */
+  /// <summary>
+  /// Define (store) a schema definition for the local participant.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class DefineSchemaRequest : pb::IMessage<DefineSchemaRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -10351,11 +10271,9 @@ namespace LiveKit.Proto {
     private readonly static string ErrorDefaultValue = "";
 
     private string error_;
-    /**
-     * <summary>
-     *  Present if the schema could not be defined.
-     * </summary>
-     */
+    /// <summary>
+    /// Present if the schema could not be defined.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Error {
@@ -10542,11 +10460,9 @@ namespace LiveKit.Proto {
 
   }
 
-  /**
-   * <summary>
-   *  Retrieve a schema definition previously stored by a participant.
-   * </summary>
-   */
+  /// <summary>
+  /// Retrieve a schema definition previously stored by a participant.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class GetSchemaRequest : pb::IMessage<GetSchemaRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -10641,11 +10557,9 @@ namespace LiveKit.Proto {
     private readonly static string ParticipantIdentityDefaultValue = "";
 
     private string participantIdentity_;
-    /**
-     * <summary>
-     *  Identity of the participant who owns the schema.
-     * </summary>
-     */
+    /// <summary>
+    /// Identity of the participant who owns the schema.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ParticipantIdentity {
@@ -11212,11 +11126,9 @@ namespace LiveKit.Proto {
     private readonly static string DefinitionDefaultValue = "";
 
     private string definition_;
-    /**
-     * <summary>
-     *  The schema definition, present on success.
-     * </summary>
-     */
+    /// <summary>
+    /// The schema definition, present on success.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Definition {
@@ -11243,11 +11155,9 @@ namespace LiveKit.Proto {
     private readonly static string ErrorDefaultValue = "";
 
     private string error_;
-    /**
-     * <summary>
-     *  Present if the schema could not be retrieved.
-     * </summary>
-     */
+    /// <summary>
+    /// Present if the schema could not be retrieved.
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Error {

@@ -5668,11 +5668,9 @@ namespace LiveKit.Proto {
 
       }
 
-      /**
-       * <summary>
-       *  Deprecated
-       * </summary>
-       */
+      /// <summary>
+      /// Deprecated
+      /// </summary>
       [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
       public sealed partial class Track : pb::IMessage<Track>
       #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -19183,11 +19181,9 @@ namespace LiveKit.Proto {
     private readonly static string StreamIdentifierDefaultValue = "";
 
     private string streamIdentifier_;
-    /**
-     * <summary>
-     *  required int64 timestamp = 3;
-     * </summary>
-     */
+    /// <summary>
+    /// required int64 timestamp = 3;
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string StreamIdentifier {
