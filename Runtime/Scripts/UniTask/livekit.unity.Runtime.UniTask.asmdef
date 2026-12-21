@@ -13,7 +13,8 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [
-        "LIVEKIT_UNITASK"
+        "LIVEKIT_UNITASK",
+        "!LIVEKIT_DISABLE_SDK"
     ],
     "versionDefines": [
         {
