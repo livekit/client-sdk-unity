@@ -229,6 +229,11 @@ namespace LiveKit.PlayModeTests
             var (publisher, subscriber) = TwoPeers();
             publisher.FlexFec = flexFec;
             subscriber.FlexFec = flexFec;
+            // With dynacast on, the FFI applies the SFU's subscribed-quality updates through
+            // RtpSender.set_parameters on its own thread. A concurrent SetFecProtection call can then
+            // fail WebRTC's getParameters/setParameters transaction check. Keep the sender's
+            // parameters owned by this test only.
+            publisher.Dynacast = false;
             using var context = new TestRoomContext(new[] { publisher, subscriber });
             yield return context.ConnectAll();
             Assert.IsNull(context.ConnectionError, context.ConnectionError);
