@@ -167,8 +167,9 @@ namespace LiveKit
         /// </example>
         /// <param name="protection">The protection to send.</param>
         /// <exception cref="ArgumentNullException"><paramref name="protection"/> is null.</exception>
-        /// <exception cref="InvalidOperationException">The publication is not a video track, or the
-        /// sender rejected the change (for example because the track is no longer published).</exception>
+        /// <exception cref="InvalidOperationException">The publication is not a video track, the
+        /// publication was released (for example because the room disconnected), or the sender
+        /// rejected the change (for example because the track is no longer published).</exception>
         public void SetFecProtection(FecProtection protection)
         {
             if (protection == null)
@@ -177,13 +178,21 @@ namespace LiveKit
                 throw new InvalidOperationException(
                     $"SetFecProtection is only supported on video publications (sid={Sid})");
 
+            if (Handle.IsClosed || Handle.IsInvalid)
+                throw new InvalidOperationException(
+                    $"SetFecProtection failed (sid={Sid}): the publication has been released");
+
             using var request = FFIBridge.Instance.NewRequest<SetLocalTrackPublicationFecProtectionRequest>();
             var setFecProtection = request.request;
             setFecProtection.TrackPublicationHandle = (ulong)Handle.DangerousGetHandle();
             setFecProtection.Protection = protection;
             using var response = request.Send();
             FfiResponse res = response;
-            var error = res.SetLocalTrackPublicationFecProtection.Error;
+            // The FFI returns an empty response when it cannot handle the request.
+            var result = res.SetLocalTrackPublicationFecProtection;
+            if (result == null)
+                throw new InvalidOperationException($"SetFecProtection failed (sid={Sid}): no response from the FFI");
+            var error = result.Error;
             if (!string.IsNullOrEmpty(error))
                 throw new InvalidOperationException($"SetFecProtection failed (sid={Sid}): {error}");
         }

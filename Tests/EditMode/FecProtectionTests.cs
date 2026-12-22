@@ -58,6 +58,15 @@ namespace LiveKit.EditModeTests
         }
 
         [Test]
+        public void LocalSetFecProtection_Throws_ForInvalidHandle()
+        {
+            var publication = LocalPublication(TrackKind.KindVideo);
+            var protection = new FecProtection { Mode = FecProtectionMode.FecModeAdaptive };
+
+            Assert.Throws<InvalidOperationException>(() => publication.SetFecProtection(protection));
+        }
+
+        [Test]
         public void SetFecProtection_Throws_ForAudioPublication()
         {
             var publication = Publication(TrackKind.KindAudio);

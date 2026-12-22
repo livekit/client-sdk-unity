@@ -276,6 +276,32 @@ namespace LiveKit.PlayModeTests
         }
 
         [UnityTest, Category("E2E")]
+        public IEnumerator LocalTrackPublication_SetFecProtection_ThrowsInvalidOperation_AfterDisconnect()
+        {
+            using var context = new TestRoomContext();
+            yield return context.ConnectAll();
+            Assert.IsNull(context.ConnectionError, context.ConnectionError);
+
+            var room = context.Rooms[0];
+            var localTrack = LocalVideoTrack.CreateVideoTrack(VideoTrackName, new TestVideoSource(), room);
+            var options = VideoOptions();
+            options.Simulcast = false;
+            var pub = room.LocalParticipant.PublishTrack(localTrack, options);
+            yield return pub;
+            Assert.IsFalse(pub.IsError);
+
+            var localPublication = System.Linq.Enumerable.FirstOrDefault(room.LocalParticipant.Tracks.Values);
+            Assert.IsNotNull(localPublication);
+
+            room.Disconnect();
+
+            Assert.Throws<System.InvalidOperationException>(() => localPublication.SetFecProtection(new FecProtection
+            {
+                Mode = FecProtectionMode.FecModeAdaptive,
+            }));
+        }
+
+        [UnityTest, Category("E2E")]
         public IEnumerator RemoteTrackPublication_Unsubscribe_UpdatesFlagAndTriggersEvent()
         {
             var (publisher, subscriber) = TwoPeers();
