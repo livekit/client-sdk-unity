@@ -102,7 +102,9 @@ namespace LiveKit
         /// <see cref="FecProtectionMode.FecModeAdaptive"/> to follow packet loss, or
         /// <see cref="FecProtectionMode.FecModeDisabled"/> to stop. The setting changes without
         /// renegotiation and is kept across resubscriptions, so it can be called before the track
-        /// is subscribed. It only takes effect when downstream FlexFEC is enabled on the server.
+        /// is subscribed. It only takes effect when downstream FlexFEC is enabled on the server and
+        /// the room has FlexFEC enabled (<see cref="RoomOptions.FlexFec"/>). Subscribed video tracks
+        /// request adaptive protection by default until this is called.
         /// </summary>
         /// <example>
         /// <code>
@@ -141,6 +143,58 @@ namespace LiveKit
         internal LocalTrackPublication(TrackPublicationInfo info, FfiHandle handle) : base(info)
         {
             Handle = handle;
+        }
+
+        /// <summary>
+        /// Change the FlexFEC protection this published video track sends, without renegotiation.
+        ///
+        /// Use <see cref="FecProtectionMode.FecModeFixed"/> or <see cref="FecProtectionMode.FecModeMinimum"/>
+        /// with a level (<see cref="FecProtectionLevel.FecLevelLow"/>, <see cref="FecProtectionLevel.FecLevelMedium"/>
+        /// or <see cref="FecProtectionLevel.FecLevelHigh"/>, about 15/25/35% overhead),
+        /// <see cref="FecProtectionMode.FecModeAdaptive"/> to follow packet loss, or
+        /// <see cref="FecProtectionMode.FecModeDisabled"/> to stop. The protection is kept when the
+        /// track is republished after a full reconnect. It has no effect on simulcast tracks, or when
+        /// the room disables FlexFEC (<see cref="RoomOptions.FlexFec"/>).
+        /// </summary>
+        /// <example>
+        /// <code>
+        /// publication.SetFecProtection(new FecProtection
+        /// {
+        ///     Mode = FecProtectionMode.FecModeFixed,
+        ///     Level = FecProtectionLevel.FecLevelMedium,
+        /// });
+        /// </code>
+        /// </example>
+        /// <param name="protection">The protection to send.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="protection"/> is null.</exception>
+        /// <exception cref="InvalidOperationException">The publication is not a video track, the
+        /// publication was released (for example because the room disconnected), or the sender
+        /// rejected the change (for example because the track is no longer published).</exception>
+        public void SetFecProtection(FecProtection protection)
+        {
+            if (protection == null)
+                throw new ArgumentNullException(nameof(protection));
+            if (Kind != TrackKind.KindVideo)
+                throw new InvalidOperationException(
+                    $"SetFecProtection is only supported on video publications (sid={Sid})");
+
+            if (Handle.IsClosed || Handle.IsInvalid)
+                throw new InvalidOperationException(
+                    $"SetFecProtection failed (sid={Sid}): the publication has been released");
+
+            using var request = FFIBridge.Instance.NewRequest<SetLocalTrackPublicationFecProtectionRequest>();
+            var setFecProtection = request.request;
+            setFecProtection.TrackPublicationHandle = (ulong)Handle.DangerousGetHandle();
+            setFecProtection.Protection = protection;
+            using var response = request.Send();
+            FfiResponse res = response;
+            // The FFI returns an empty response when it cannot handle the request.
+            var result = res.SetLocalTrackPublicationFecProtection;
+            if (result == null)
+                throw new InvalidOperationException($"SetFecProtection failed (sid={Sid}): no response from the FFI");
+            var error = result.Error;
+            if (!string.IsNullOrEmpty(error))
+                throw new InvalidOperationException($"SetFecProtection failed (sid={Sid}): {error}");
         }
 
         internal override void DisposeHandles()

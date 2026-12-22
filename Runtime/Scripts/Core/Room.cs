@@ -92,6 +92,15 @@ namespace LiveKit
         public uint JoinRetries = 3;
         public RTCConfiguration RtcConfig = null;
         public E2EEOptions E2EE = null;
+        /// <summary>
+        /// Negotiate FlexFEC for video. Defaults to <c>true</c>: published video tracks without
+        /// simulcast send adaptive FEC unless <see cref="TrackPublishOptions.Fec"/> says otherwise, and
+        /// subscribed video tracks request adaptive repair packets until
+        /// <see cref="RemoteTrackPublication.SetFecProtection"/> is called. This uses extra bandwidth.
+        /// Set to <c>false</c> to not negotiate FlexFEC in either direction; per-track FEC settings are
+        /// then ignored.
+        /// </summary>
+        public bool FlexFec = true;
 
         public Proto.RoomOptions ToProto()
         {
@@ -101,6 +110,7 @@ namespace LiveKit
             proto.Dynacast = Dynacast;
             proto.AdaptiveStream = AdaptiveStream;
             proto.JoinRetries = JoinRetries;
+            proto.FlexFec = FlexFec;
             proto.RtcConfig = RtcConfig?.ToProto();
 #pragma warning disable CS0612 // Type or member is obsolete
             proto.E2Ee = E2EE?.ToProto();
