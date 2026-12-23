@@ -29,7 +29,7 @@ jobs:
           # must not move the tag.
           ref: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
           fetch-depth: 0
-      - uses: livekit/verwalter@3f40b4e107e10a378283c7399ca72323b2e78e1f # v0.33.1
+      - uses: livekit/verwalter@9876b7dcc1c147258688d0ee74fbd0d47a92c92e # v0.34.1
         with:
           command: release
           app-client-id: ${{ secrets.VERWALTER_RELEASE_CLIENT_ID }}
