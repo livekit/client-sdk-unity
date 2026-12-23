@@ -346,6 +346,11 @@ namespace LiveKit
             rpcResp.LocalParticipantHandle = (ulong)Handle.DangerousGetHandle();
             rpcResp.InvocationId = invocationId;
 
+            // Requests come from a pool and keep their previous field values, so clear
+            // the optional fields left by an earlier response before filling this one.
+            rpcResp.Error = null;
+            rpcResp.ClearPayload();
+
             if (responseError != null)
                 rpcResp.Error = responseError.ToProto();
             if (responsePayload != null)
